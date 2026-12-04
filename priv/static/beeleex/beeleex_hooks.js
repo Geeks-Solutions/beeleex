@@ -43,6 +43,60 @@ function loadStripeJs() {
   });
 }
 
+function readCardStyle(container) {
+  const { color, fontFamily, fontSize, fontWeight } = getComputedStyle(container);
+
+  // Resolve CSS expressions to actual colors before passing them into Stripe's iframe.
+  const swatch = document.createElement("span");
+  swatch.hidden = true;
+  container.appendChild(swatch);
+  swatch.style.color = "var(--bx-muted, #6b7280)";
+  const muted = getComputedStyle(swatch).color;
+  swatch.style.color = "var(--bx-danger, #e11d48)";
+  const danger = getComputedStyle(swatch).color;
+  swatch.remove();
+
+  return {
+    base: {
+      color,
+      fontFamily,
+      fontSize,
+      fontWeight,
+      iconColor: muted,
+      "::placeholder": { color: muted }
+    },
+    invalid: { color: danger, iconColor: danger }
+  };
+}
+
+function watchCardTheme(container, card, initialStyle) {
+  let appliedStyle = JSON.stringify(initialStyle);
+  const refresh = () => {
+    if (!container.isConnected) return;
+
+    const style = readCardStyle(container);
+    const nextStyle = JSON.stringify(style);
+    if (nextStyle === appliedStyle) return;
+
+    card.update({ style });
+    appliedStyle = nextStyle;
+  };
+
+  // A host theme can be set on the billing wrapper or any of its ancestors.
+  const observer = new MutationObserver(refresh);
+  for (let node = container; node; node = node.parentElement) {
+    observer.observe(node, { attributes: true });
+  }
+
+  const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+  colorScheme.addEventListener("change", refresh);
+
+  return () => {
+    observer.disconnect();
+    colorScheme.removeEventListener("change", refresh);
+  };
+}
+
 const BeeleexStripeSetup = {
   mounted() {
     this.stripe = null;
@@ -57,8 +111,20 @@ const BeeleexStripeSetup = {
     });
   },
 
+  updated() {
+    if (this.cardContainer && !this.el.contains(this.cardContainer)) this.unmountCard();
+  },
+
   destroyed() {
+    this.unmountCard();
+  },
+
+  unmountCard() {
+    if (this.stopWatchingCardTheme) this.stopWatchingCardTheme();
+    this.stopWatchingCardTheme = null;
     if (this.card) this.card.unmount();
+    this.card = null;
+    this.cardContainer = null;
   },
 
   async initStripe({ client_secret, publishable_key }) {
@@ -91,16 +157,21 @@ const BeeleexStripeSetup = {
 
     // Re-opening the modal creates a fresh container, so tear down any element
     // from a previous open before mounting a new one.
-    if (this.card) this.card.unmount();
+    this.unmountCard();
 
+    let style;
     try {
       const elements = this.stripe.elements();
-      this.card = elements.create("card");
+      style = readCardStyle(container);
+      this.card = elements.create("card", { style });
       this.card.mount(container);
     } catch (error) {
       this.setError((error && error.message) || "Could not display the card form.");
       return;
     }
+
+    this.cardContainer = container;
+    this.stopWatchingCardTheme = watchCardTheme(container, this.card, style);
 
     this.setStatus("Ready to save your card.");
     this.setError("");

@@ -425,7 +425,13 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
         <div class="bx-modal__content" role="dialog" aria-modal="true">
           <h3 class="bx-subtitle"><%= gettext("Add a card") %></h3>
           <%!-- Stripe.js mounts its card element into this container --%>
-          <div id={"#{@id}-card-element"} data-beeleex-card-element class="bx-card-element"></div>
+          <div
+            id={"#{@id}-card-element"}
+            data-beeleex-card-element
+            class="bx-card-element"
+            phx-update="ignore"
+          >
+          </div>
           <p id={"#{@id}-card-errors"} data-beeleex-card-errors role="alert" class="bx-error"></p>
           <p
             :if={@form_status}
