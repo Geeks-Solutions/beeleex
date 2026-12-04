@@ -248,19 +248,22 @@
   background: var(--bx-surface);
   color: var(--bx-text);
 }
-.bx-input:focus {
+.bx-input:focus,
+.bx-card-element.StripeElement--focus {
   outline: none;
   border-color: var(--bx-focus-color, var(--bx-primary));
   box-shadow: var(--bx-ring);
 }
 @media (forced-colors: active) {
   .bx-btn:focus-visible,
-  .bx-input:focus {
+  .bx-input:focus,
+  .bx-card-element.StripeElement--focus {
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }
 }
-.bx-input--invalid {
+.bx-input--invalid,
+.bx-card-element.StripeElement--invalid {
   border-color: var(--bx-danger);
 }
 .bx-error {
@@ -674,4 +677,6 @@
   border-radius: var(--bx-radius-sm);
   padding: 0.7rem;
   margin-bottom: 0.5rem;
+  background: var(--bx-surface);
+  color: var(--bx-text);
 }

@@ -137,7 +137,19 @@ status pairs, muted text against both surfaces, and keyboard focus against the
 surrounding surface. Use an opaque `--bx-ring` if the default translucent
 ring is too faint on your theme.
 
-## 4. Component-level adjustments
+## 4. Stripe card field
+
+The Add a card dialog uses the same theme tokens. The field uses `--bx-text`
+for entered text, `--bx-muted` for placeholders and icons, and `--bx-danger`
+for invalid entries. It also picks up the billing UI's font, surface, border,
+radius and focus ring.
+
+The `BeeleexStripeSetup` hook passes resolved colours and typography into
+Stripe's iframe. Changes to the host's theme attributes or system colour scheme
+update the open card field in place. If the theme uses a custom web font that
+isn't available inside Stripe's iframe, the field uses the font stack's fallback.
+
+## 5. Component-level adjustments
 
 For layout and styling beyond the supported tokens, target the relevant
 `bx-` class from your wrapper. This scopes your override to the billing UI:
