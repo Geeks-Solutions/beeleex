@@ -28,7 +28,7 @@ defmodule BeeleexWeb.CompaniesLive.Index do
 
     socket =
       socket
-      |> assign(:companies_path, companies_base(uri))
+      |> assign(:companies_path, Beeleex.Routes.billing_path(uri))
       |> assign(:page, page)
       |> assign(:q, q)
       |> load_companies(page, q)
@@ -75,7 +75,7 @@ defmodule BeeleexWeb.CompaniesLive.Index do
 
   @impl true
   def handle_event("search", %{"q" => q}, socket) do
-    {:noreply, push_patch(socket, to: list_path(socket, 1, q))}
+    {:noreply, push_patch(socket, to: list_path(socket.assigns.companies_path, 1, q))}
   end
 
   @impl true
@@ -118,7 +118,7 @@ defmodule BeeleexWeb.CompaniesLive.Index do
         page={@page}
         size={@size}
         total={@total}
-        path={fn p -> list_path(@socket, p, @q) end}
+        path={fn p -> list_path(@companies_path, p, @q) end}
       />
     </div>
     """
@@ -126,8 +126,7 @@ defmodule BeeleexWeb.CompaniesLive.Index do
 
   # --- helpers --------------------------------------------------------------
 
-  defp list_path(socket, page, q) do
-    base = socket.assigns[:companies_path] || "/companies"
+  defp list_path(base, page, q) do
     query = %{} |> maybe_put("page", page > 1 && page) |> maybe_put("q", q)
     if query == %{}, do: base, else: base <> "?" <> URI.encode_query(query)
   end
@@ -147,12 +146,6 @@ defmodule BeeleexWeb.CompaniesLive.Index do
       {int, _} when int > 0 -> int
       _ -> default
     end
-  end
-
-  defp companies_base(uri) do
-    %URI{path: path} = URI.parse(uri)
-    [head | _] = String.split(path, "/companies")
-    head <> "/companies"
   end
 
   defp solvency_tone("solvent"), do: :success

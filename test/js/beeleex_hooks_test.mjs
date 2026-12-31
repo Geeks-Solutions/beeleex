@@ -111,3 +111,18 @@ test("uses a translated fallback when the Stripe script is unavailable", async (
   assert.equal(status.textContent, "");
   assert.equal(error.textContent, messages.unavailable);
 });
+
+test("reports a successful save even if the same form is dismissed while Stripe responds", async () => {
+  let resolveConfirmation;
+  const { hook, init, button, events } = setup(() => ({
+    elements: () => ({ create: () => ({ mount() {}, unmount() {}, on() {} }) }),
+    confirmCardSetup: () => new Promise((resolve) => { resolveConfirmation = resolve; })
+  }));
+
+  await init("fr");
+  const confirmation = button.listener();
+  hook.unmountCard();
+  resolveConfirmation({ setupIntent: { status: "succeeded", payment_method: "pm_test" } });
+  await confirmation;
+  assert.deepEqual(events, [["payment_method_added", { payment_method: "pm_test" }]]);
+});

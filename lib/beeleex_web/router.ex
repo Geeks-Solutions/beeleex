@@ -46,7 +46,8 @@ defmodule Beeleex.Routes do
 
   | Option | Applies to | Default |
   |--------|------------|---------|
-  | `:scope` | all routes | `"/beeleex"` |
+  | `:scope` | API routes and billing pages unless `:live_scope` is set | `"/beeleex"` |
+  | `:live_scope` | billing pages only; may include a `:locale` path parameter | defaults to `:scope` |
   | `:live` | mount the billing pages | `false` |
   | `:pipe_through` | the `verify_token` API route | `[]` |
   | `:live_pipe_through` | the billing pages (after `:beeleex_browser`) — use for auth | `[]` |
@@ -100,6 +101,7 @@ defmodule Beeleex.Routes do
 
   defmacro __using__(options \\ []) do
     scoped = Keyword.get(options, :scope, "/beeleex")
+    live_scope = Keyword.get(options, :live_scope, scoped)
     api_pipes = [:beeleex_api] ++ Keyword.get(options, :pipe_through, [])
     browser_pipes = [:beeleex_browser] ++ Keyword.get(options, :live_pipe_through, [])
     live? = Keyword.get(options, :live, false)
@@ -133,7 +135,7 @@ defmodule Beeleex.Routes do
       end
 
       if unquote(live?) do
-        scope unquote(scoped), BeeleexWeb do
+        scope unquote(live_scope), BeeleexWeb do
           pipe_through(unquote(browser_pipes))
 
           live_session unquote(live_session_name),
@@ -149,5 +151,16 @@ defmodule Beeleex.Routes do
         end
       end
     end
+  end
+
+  @doc "Returns the billing request path with the given number of tail segments removed."
+  def billing_path(uri, tail_segments \\ 0) do
+    uri
+    |> URI.parse()
+    |> Map.fetch!(:path)
+    |> String.trim_trailing("/")
+    |> String.split("/")
+    |> Enum.drop(-tail_segments)
+    |> Enum.join("/")
   end
 end

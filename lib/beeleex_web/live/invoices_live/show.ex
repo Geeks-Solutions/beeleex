@@ -22,8 +22,8 @@ defmodule BeeleexWeb.InvoicesLive.Show do
   defp api_module(session), do: Map.get(session, "beeleex_api_module", Beeleex.Api)
 
   @impl true
-  def handle_params(%{"id" => company_id, "invoice_id" => invoice_id}, uri, socket) do
-    company_path = companies_base(uri) <> "/#{company_id}"
+  def handle_params(%{"invoice_id" => invoice_id}, uri, socket) do
+    company_path = Beeleex.Routes.billing_path(uri, 2)
 
     case socket.assigns.api_module.get_invoice(socket.assigns.bu_token, invoice_id) do
       {:ok, invoice} ->
@@ -107,11 +107,5 @@ defmodule BeeleexWeb.InvoicesLive.Show do
       </article>
     </div>
     """
-  end
-
-  defp companies_base(uri) do
-    %URI{path: path} = URI.parse(uri)
-    [head | _] = String.split(path, "/companies")
-    head <> "/companies"
   end
 end

@@ -34,7 +34,7 @@ use Beeleex.Routes,
 ```
 
 See [`docs/integration/liveview-pages.md`](docs/integration/liveview-pages.md)
-for the full LiveView setup, including session token, stylesheet and payment
+for the full LiveView setup, including localization, session token, stylesheet and payment
 method JavaScript hook wiring.
 
 Then in your `endpoint.ex` add a plug to properly handle webhooks:

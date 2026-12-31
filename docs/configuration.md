@@ -41,8 +41,9 @@ changesets as forms:
 ```
 
 See [integration/liveview-pages.md](integration/liveview-pages.md) for the full
-LiveView setup, including session token, stylesheet and payment method
-JavaScript hook wiring.
+LiveView setup, including session token, styling, payment hook wiring and
+[localized URLs and billing language](integration/liveview-pages.md#choose-the-billing-language).
+Use `:live_scope` for localized LiveView routes while keeping the API at `:scope`.
 
 In dev/test you can wire the canned sample API instead of calling Beelee:
 
@@ -93,6 +94,10 @@ config :beeleex,
 | `live_layout` | No | `{BeeleexWeb.Layouts, :live}` | Inner layout used by the LiveView pages. |
 | `bu_token_session_key` | No | `"bu_token"` | Plug session key containing the signed-in user's Beelee token for LiveView pages. |
 | `show_linked_projects` | No | `true` | Controls the linked-projects section on company details. |
+| `locale_session_key` | No | `"locale"` | Session key containing the host's chosen billing locale. |
+| `locale_resolver` | No | None | `{Module, :function}` invoked with `(params, session, socket)` on billing LiveView mounts. |
+| `default_locale` | No | `"en"` | Billing fallback when the host does not supply a supported locale. |
+| `gettext_overrides` | No | None | Dedicated host Gettext backend with optional billing overrides and additional locales. |
 
 > The `business_unit_secure_key` doubles as the webhook secret and the API
 > `secure-key` header — keep it secret and load it from env in production

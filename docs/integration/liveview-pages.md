@@ -41,7 +41,8 @@ defmodule MyAppWeb.Router do
 end
 ```
 
-This mounts, under `:scope` (default `/beeleex`):
+This mounts under `:live_scope`, or `:scope` when `:live_scope` is omitted
+(`"/beeleex"` by default):
 
 | Path | LiveView | Action |
 |------|----------|--------|
@@ -51,7 +52,7 @@ This mounts, under `:scope` (default `/beeleex`):
 | `GET /companies/:id/edit` | `BeeleexWeb.CompaniesLive.Show` | `:edit` |
 | `GET /companies/:id/invoices/:invoice_id` | `BeeleexWeb.InvoicesLive.Show` | `:show` |
 
-`POST /verify_token` is always mounted as well (see
+`POST <scope>/verify_token` is always mounted as well (see
 [token-verification.md](../token-verification.md)).
 
 ### Macro options
@@ -59,10 +60,12 @@ This mounts, under `:scope` (default `/beeleex`):
 | Option | Default | Meaning |
 |--------|---------|---------|
 | `:live` | `false` | Set `true` to mount the billing LiveView pages |
-| `:scope` | `"/beeleex"` | URL scope for all mounted routes |
+| `:scope` | `"/beeleex"` | URL scope for the API, also used for LiveViews unless `:live_scope` is set |
+| `:live_scope` | Same as `:scope` | Optional billing-only scope, e.g. `"/:locale/billing"` |
 | `:pipe_through` | `[]` | Extra pipelines appended after `:beeleex_api` for `verify_token` |
 | `:live_pipe_through` | `[]` | Extra pipelines appended after `:beeleex_browser` for the LiveView pages — use this to require authentication/authorization |
 | `:on_mount` | `[]` | Hooks for the billing `live_session` |
+| `:live_session_name` | `:beeleex` | Name of the billing `live_session` |
 | `:root_layout` | `{BeeleexWeb.Layouts, :root}` | Root layout for the `live_session`; pass your own to embed the pages in your app's chrome |
 | `:api_module` | `Beeleex.Api` | Module used by the LiveView pages; useful for tests or the bundled dev harness |
 
@@ -111,6 +114,72 @@ The pages run through the macro-provided `:beeleex_browser` pipeline
 
    See [theming.md](theming.md) for the supported tokens and stylesheet
    precedence.
+
+## Choose the billing language
+
+The bundled UI supports English (`en`, the default) and French (`fr`). It uses
+Gettext 0.26 or newer. The existing Phoenix `>= 1.6.15` and LiveView
+`~> 0.20 or ~> 1.0` dependency constraints still apply; choose versions
+compatible with your host and Elixir version.
+
+English-only hosts can keep their existing setup. For localized hosts, persist
+the user's selected locale in the Plug session before the billing page mounts:
+
+```elixir
+put_session(conn, "locale", user.locale)
+```
+
+In the billing LiveView's disconnected and connected mounts, Beeleex runs its
+locale hook **after** the configured host `:on_mount` hooks. It selects the
+first supported locale from:
+
+1. `config :beeleex, :locale_resolver, {Module, :function}`. The function takes
+   `(params, session, socket)` and returns a locale string or `nil`.
+2. The host Plug session key, `"locale"` by default. Change it with
+   `config :beeleex, :locale_session_key, "preferred_language"`.
+3. An explicit process-wide `Gettext.put_locale/1` choice made by a host hook
+   or the original HTTP pipeline. The billing session carries the HTTP choice
+   into the connected mount.
+4. `config :beeleex, :default_locale, "en"`, then English.
+
+Invalid or unsupported values are skipped; `fr-FR` and `fr_FR` can match
+`fr`. Beeleex sets its own backend locale, leaving the host's Gettext
+selection intact. If your hook only sets a locale on `MyAppWeb.Gettext`, use
+a resolver such as `def billing_locale(_, _, _), do: Gettext.get_locale(MyAppWeb.Gettext)`.
+
+To select the language from a URL and keep token verification at
+`POST /billing/verify_token`, use a billing-only scope:
+
+```elixir
+use Beeleex.Routes,
+  live: true,
+  scope: "/billing",
+  live_scope: "/:locale/billing",
+  live_pipe_through: [:require_admin],
+  on_mount: [MyAppWeb.AuthHook]
+```
+
+Configure a resolver that reads the route parameter:
+
+```elixir
+# In MyAppWeb.Billing
+def billing_locale(params, _session, _socket), do: params["locale"]
+```
+
+```elixir
+config :beeleex, :locale_resolver, {MyAppWeb.Billing, :billing_locale}
+```
+
+For example, `/fr/billing/companies` then uses French; search, pagination and
+billing links retain `/fr/billing`. Change language with a full navigation
+after updating the session or locale URL so the root HTML is rendered again.
+The bundled root layout sets `<html lang>` from the effective locale. A host
+root layout can use `@beeleex_locale` (convert `_` to `-` for an HTML language tag).
+
+French invoice views use French decimal, currency, percentage and date
+formatting while preserving precision, currency codes and UTC timestamps.
+Customer data, invoice references and historical descriptions stay as stored.
+API responses, token verification and webhook payloads are unaffected.
 
 ## Override billing translations
 
@@ -194,6 +263,18 @@ Beelee via `request_setup_intent/2`, and Stripe.js is loaded on demand from
 `https://js.stripe.com/v3`.
 
 ## Testing in your app
+
+Library contributors update catalogs with
+`mix gettext.extract --merge --no-fuzzy` and verify completeness and bindings
+with `mix test test/beeleex_web/gettext_test.exs`. CI checks the templates with
+`mix gettext.extract --check-up-to-date`.
+
+The Stripe hook tests use an SDK stub (`node --test test/js/beeleex_hooks_test.mjs`).
+Rebuild the host's JavaScript bundle when upgrading so it includes the updated hook.
+For browser verification in a host's Stripe test environment, open Add a card
+in English and French. Check the iframe placeholders and validation errors,
+then cancel and reopen the form. Use test-mode cards and intents for any
+confirmation flows.
 
 The pages are covered by `test/beeleex_web/live/companies_live_test.exs` using
 `Phoenix.LiveViewTest` against a Mox mock of `Beeleex.ApiBehaviour`. To test your

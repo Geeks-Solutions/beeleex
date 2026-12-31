@@ -40,7 +40,8 @@ defmodule BeeleexWeb.CompaniesLive.Show do
 
   @impl true
   def handle_params(params, uri, socket) do
-    socket = assign(socket, :companies_path, companies_base(uri))
+    tail_segments = if socket.assigns.live_action == :edit, do: 2, else: 1
+    socket = assign(socket, :companies_path, Beeleex.Routes.billing_path(uri, tail_segments))
     {:noreply, apply_action(socket, socket.assigns.live_action, params)}
   end
 
@@ -266,11 +267,5 @@ defmodule BeeleexWeb.CompaniesLive.Show do
       </.modal>
     </div>
     """
-  end
-
-  defp companies_base(uri) do
-    %URI{path: path} = URI.parse(uri)
-    [head | _] = String.split(path, "/companies")
-    head <> "/companies"
   end
 end

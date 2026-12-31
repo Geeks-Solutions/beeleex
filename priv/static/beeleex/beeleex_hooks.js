@@ -245,7 +245,7 @@ const BeeleexStripeSetup = {
       return;
     }
 
-    if (this.confirmButton !== confirmButton || this.clientSecret !== clientSecret) return;
+    if (this.clientSecret !== clientSecret) return;
     this.setLoading(confirmButton, false);
 
     if (result.error) {
