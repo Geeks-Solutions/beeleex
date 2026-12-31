@@ -19,3 +19,73 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "has invalid format"
 msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not create the company."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not delete the company."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not link the project."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not load companies."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not load invoices."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not load payment methods."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not load the company."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not load the invoice."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not start card setup."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not unlink the project."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not update the company."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Could not update the payment method."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "Invoice not found."
+msgstr ""
+
+#: lib/beeleex_web/views/error_helpers.ex
+#, elixir-autogen, elixir-format
+msgid "No invoices found."
+msgstr ""

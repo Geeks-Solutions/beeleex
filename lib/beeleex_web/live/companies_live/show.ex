@@ -16,6 +16,7 @@ defmodule BeeleexWeb.CompaniesLive.Show do
   forged event can't reach the API behind a section the host app disabled.
   """
   use BeeleexWeb, :live_view
+  import BeeleexWeb.ErrorHelpers, only: [billing_error: 2]
 
   alias BeeleexWeb.CompaniesLive.FormComponent
 
@@ -60,9 +61,9 @@ defmodule BeeleexWeb.CompaniesLive.Show do
           |> assign(:page_title, company.name || gettext("Company"))
           |> assign(:company, company)
 
-        {:error, message} ->
+        {:error, reason} ->
           socket
-          |> put_flash(:error, message)
+          |> put_flash(:error, billing_error(:load_company, reason))
           |> push_navigate(to: socket.assigns.companies_path)
       end
     else
@@ -82,8 +83,8 @@ defmodule BeeleexWeb.CompaniesLive.Show do
          |> put_flash(:info, gettext("Company deleted"))
          |> push_navigate(to: socket.assigns.companies_path)}
 
-      {:error, message} ->
-        {:noreply, put_flash(socket, :error, message)}
+      {:error, reason} ->
+        {:noreply, put_flash(socket, :error, billing_error(:delete_company, reason))}
     end
   end
 
@@ -106,8 +107,8 @@ defmodule BeeleexWeb.CompaniesLive.Show do
          |> assign(:company, company)
          |> put_flash(:info, gettext("Project unlinked"))}
 
-      {:error, message} ->
-        {:noreply, put_flash(socket, :error, message)}
+      {:error, reason} ->
+        {:noreply, put_flash(socket, :error, billing_error(:unlink_project, reason))}
     end
   end
 
@@ -123,8 +124,8 @@ defmodule BeeleexWeb.CompaniesLive.Show do
          |> assign(:company, company)
          |> put_flash(:info, gettext("Project linked"))}
 
-      {:error, message} ->
-        {:noreply, put_flash(socket, :error, message)}
+      {:error, reason} ->
+        {:noreply, put_flash(socket, :error, billing_error(:link_project, reason))}
     end
   end
 

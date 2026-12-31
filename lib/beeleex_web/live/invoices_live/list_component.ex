@@ -14,6 +14,7 @@ defmodule BeeleexWeb.InvoicesLive.ListComponent do
     * `:companies_path` - base path used to build invoice detail links
   """
   use BeeleexWeb, :live_component
+  import BeeleexWeb.ErrorHelpers, only: [billing_error: 2]
   import BeeleexWeb.InvoicesLive.Components
 
   @page_size 10
@@ -54,14 +55,14 @@ defmodule BeeleexWeb.InvoicesLive.ListComponent do
         |> assign(invoices: invoices, total: total, page: page, size: @page_size, loaded: true)
         |> assign(error: nil)
 
-      {:error, message} ->
+      {:error, reason} ->
         assign(socket,
           invoices: [],
           total: 0,
           page: page,
           size: @page_size,
           loaded: true,
-          error: message
+          error: billing_error(:list_invoices, reason)
         )
     end
   end

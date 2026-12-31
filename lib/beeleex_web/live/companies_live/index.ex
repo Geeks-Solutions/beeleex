@@ -4,6 +4,7 @@ defmodule BeeleexWeb.CompaniesLive.Index do
   injected API module.
   """
   use BeeleexWeb, :live_view
+  import BeeleexWeb.ErrorHelpers, only: [billing_error: 2]
 
   @page_size 20
 
@@ -63,12 +64,12 @@ defmodule BeeleexWeb.CompaniesLive.Index do
         |> assign(:total, total)
         |> assign(:size, @page_size)
 
-      {:error, message} ->
+      {:error, reason} ->
         socket
         |> assign(:companies, [])
         |> assign(:total, 0)
         |> assign(:size, @page_size)
-        |> put_flash(:error, message)
+        |> put_flash(:error, billing_error(:list_companies, reason))
     end
   end
 

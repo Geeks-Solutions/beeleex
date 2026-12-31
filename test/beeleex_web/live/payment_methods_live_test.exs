@@ -280,23 +280,24 @@ defmodule BeeleexWeb.PaymentMethodsLiveTest do
     refute final_html =~ "Card attached and is being verified with a 1 EUR authorization"
   end
 
-  test "adding a payment method shows the API error on setup intent failure", %{conn: conn} do
+  test "adding a payment method shows a localized message on setup intent failure", %{conn: conn} do
     stub(Beeleex.ApiMock, :get_payment_methods, fn _token, _opts ->
       {:ok, %{payment_methods: [], total: 0, count: 0}}
     end)
 
     expect(Beeleex.ApiMock, :request_setup_intent, fn _token, 1 ->
-      {:error, "Could not start card setup"}
+      {:error, "internal setup error"}
     end)
 
-    {:ok, view, _html} = live(conn, "/companies/1")
+    {:ok, view, _html} = conn |> init_test_session(%{"locale" => "fr"}) |> live("/companies/1")
 
     html =
       view
       |> element("button[phx-click=add_payment_method]")
       |> render_click()
 
-    assert html =~ "Could not start card setup"
+    assert html =~ "Impossible de commencer l’enregistrement de la carte."
+    refute html =~ "internal setup error"
   end
 
   test "deactivating a method calls the API", %{conn: conn} do

@@ -60,7 +60,8 @@ defmodule BeeleexWeb.CompaniesLiveTest do
 
       {:ok, _view, html} = live(conn, "/companies")
 
-      assert html =~ "boom"
+      assert html =~ "Could not load companies."
+      refute html =~ "boom"
       assert html =~ "No companies yet"
     end
 
@@ -80,6 +81,16 @@ defmodule BeeleexWeb.CompaniesLiveTest do
   end
 
   describe "Show" do
+    test "shows a localized fallback when the invoice list fails", %{conn: conn} do
+      stub(Beeleex.ApiMock, :get_company, fn _, _ -> {:ok, company()} end)
+      stub(Beeleex.ApiMock, :get_invoices, fn _, _ -> {:error, "internal invoice detail"} end)
+
+      {:ok, _, html} = conn |> init_test_session(%{"locale" => "fr"}) |> live("/companies/1")
+
+      assert html =~ "Impossible de charger les factures."
+      refute html =~ "internal invoice detail"
+    end
+
     test "renders a company's details", %{conn: conn} do
       stub(Beeleex.ApiMock, :get_company, fn _token, "1" -> {:ok, company()} end)
 
@@ -184,6 +195,27 @@ defmodule BeeleexWeb.CompaniesLiveTest do
         |> render_submit()
 
       assert html =~ "can&#39;t be blank" or html =~ "can't be blank"
+    end
+
+    test "localizes validation and API failures without exposing provider messages", %{conn: conn} do
+      expect(Beeleex.ApiMock, :create_company, fn _, _ -> {:error, "internal company detail"} end)
+      {:ok, view, _} = conn |> init_test_session(%{"locale" => "fr"}) |> live("/companies/new")
+
+      html =
+        view
+        |> form("form", company: %{name: "", email: "wrong"})
+        |> render_submit()
+
+      assert html =~ "ne peut pas être vide"
+      assert html =~ "n’a pas le bon format"
+
+      html =
+        view
+        |> form("form", company: %{name: "Acme", email: "billing@acme.test"})
+        |> render_submit()
+
+      assert html =~ "Impossible de créer l’entreprise."
+      refute html =~ "internal company detail"
     end
   end
 end

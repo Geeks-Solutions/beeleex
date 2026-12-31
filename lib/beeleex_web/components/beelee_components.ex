@@ -18,6 +18,8 @@ defmodule BeeleexWeb.BeeleeComponents do
   alias Phoenix.LiveView.JS
   use Gettext, backend: BeeleexWeb.Gettext
 
+  import BeeleexWeb.ErrorHelpers, only: [translate_error: 1]
+
   @doc """
   A generic data table.
 
@@ -312,14 +314,4 @@ defmodule BeeleexWeb.BeeleeComponents do
   def hide_modal(js \\ %JS{}, id) do
     JS.set_attribute(js, {"hidden", "hidden"}, to: "##{id}")
   end
-
-  defp translate_error({msg, opts}) do
-    if count = opts[:count] do
-      Gettext.dngettext(BeeleexWeb.Gettext, "errors", msg, msg, count, opts)
-    else
-      Gettext.dgettext(BeeleexWeb.Gettext, "errors", msg, opts)
-    end
-  end
-
-  defp translate_error(msg) when is_binary(msg), do: msg
 end

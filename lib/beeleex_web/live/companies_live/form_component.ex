@@ -5,6 +5,7 @@ defmodule BeeleexWeb.CompaniesLive.FormComponent do
   `update_company/2`.
   """
   use BeeleexWeb, :live_component
+  import BeeleexWeb.ErrorHelpers, only: [billing_error: 2]
 
   @fields %{
     name: :string,
@@ -50,8 +51,11 @@ defmodule BeeleexWeb.CompaniesLive.FormComponent do
 
   defp save(socket, :new, data) do
     case socket.assigns.api_module.create_company(socket.assigns.bu_token, to_input(data)) do
-      {:ok, company} -> notify(socket, company)
-      {:error, message} -> {:noreply, assign(socket, :error_message, message)}
+      {:ok, company} ->
+        notify(socket, company)
+
+      {:error, reason} ->
+        {:noreply, assign(socket, :error_message, billing_error(:create_company, reason))}
     end
   end
 
@@ -61,8 +65,11 @@ defmodule BeeleexWeb.CompaniesLive.FormComponent do
            socket.assigns.company.id,
            to_input(data)
          ) do
-      {:ok, company} -> notify(socket, company)
-      {:error, message} -> {:noreply, assign(socket, :error_message, message)}
+      {:ok, company} ->
+        notify(socket, company)
+
+      {:error, reason} ->
+        {:noreply, assign(socket, :error_message, billing_error(:update_company, reason))}
     end
   end
 

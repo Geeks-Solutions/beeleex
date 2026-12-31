@@ -3,6 +3,7 @@ defmodule BeeleexWeb.InvoicesLive.Show do
   Read-only view of a single invoice.
   """
   use BeeleexWeb, :live_view
+  import BeeleexWeb.ErrorHelpers, only: [billing_error: 2]
   import BeeleexWeb.InvoicesLive.Components
 
   @impl true
@@ -30,10 +31,10 @@ defmodule BeeleexWeb.InvoicesLive.Show do
          |> assign(:company_path, company_path)
          |> assign(:invoice, invoice)}
 
-      {:error, message} ->
+      {:error, reason} ->
         {:noreply,
          socket
-         |> put_flash(:error, message)
+         |> put_flash(:error, billing_error(:load_invoice, reason))
          |> push_navigate(to: company_path)}
     end
   end

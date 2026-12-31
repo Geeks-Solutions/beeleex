@@ -22,6 +22,7 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
     * `:bu_token` - the signed-in user's Beelee token (for `bu-authorization`)
   """
   use BeeleexWeb, :live_component
+  import BeeleexWeb.ErrorHelpers, only: [billing_error: 2]
 
   require Logger
 
@@ -140,7 +141,11 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
             "message=#{inspect(message)}"
         )
 
-        assign(socket, payment_methods: [], loaded: true, error: message)
+        assign(socket,
+          payment_methods: [],
+          loaded: true,
+          error: billing_error(:list_payment_methods, message)
+        )
     end
   end
 
@@ -203,7 +208,7 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
         {:noreply,
          socket
          |> assign(
-           error: message,
+           error: billing_error(:card_setup, message),
            notice: nil,
            form_status: nil,
            verification_payment_method_id: nil,
@@ -291,8 +296,8 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
         send(self(), {:payment_methods_updated, socket.assigns.company_id})
         {:noreply, load(socket)}
 
-      {:error, message} ->
-        {:noreply, assign(socket, :error, message)}
+      {:error, reason} ->
+        {:noreply, assign(socket, :error, billing_error(:update_payment_method, reason))}
     end
   end
 
