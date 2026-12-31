@@ -20,6 +20,26 @@
  */
 
 const STRIPE_JS_URL = "https://js.stripe.com/v3";
+const STRIPE_LOCALES = [
+  "ar", "bg", "cs", "da", "de", "el", "en", "en-AU", "en-CA", "en-NZ", "en-GB",
+  "es", "es-ES", "es-419", "et", "fi", "fil", "fr", "fr-CA", "fr-FR", "he", "hr",
+  "hu", "id", "it", "it-IT", "ja", "ko", "lt", "lv", "ms", "mt", "nb", "nl", "no",
+  "pl", "pt", "pt-BR", "ro", "ru", "sk", "sl", "sv", "th", "tr", "vi", "zh", "zh-HK", "zh-TW"
+];
+
+function stripeLocale(locale = "en") {
+  const tag = locale.replace(/_/g, "-").toLowerCase();
+  const [language] = tag.split("-");
+  return STRIPE_LOCALES.find((supported) => supported.toLowerCase() === tag)
+    || (STRIPE_LOCALES.includes(language) ? language : "en");
+}
+
+function cardError(error, fallback) {
+  if (["card_error", "validation_error"].includes(error?.type)) {
+    return error.message || fallback;
+  }
+  return fallback;
+}
 
 function loadStripeJs() {
   return new Promise((resolve, reject) => {
@@ -38,7 +58,10 @@ function loadStripeJs() {
     const script = document.createElement("script");
     script.src = STRIPE_JS_URL;
     script.onload = () => resolve(window.Stripe);
-    script.onerror = reject;
+    script.onerror = (error) => {
+      script.remove();
+      reject(error);
+    };
     document.head.appendChild(script);
   });
 }
@@ -102,7 +125,6 @@ const BeeleexStripeSetup = {
     this.stripe = null;
     this.card = null;
     this.clientSecret = null;
-    this.confirmButton = null;
 
     this.handleEvent("beeleex:init_stripe", (payload) => {
       // Only react to events targeted at this component instance.
@@ -120,6 +142,11 @@ const BeeleexStripeSetup = {
   },
 
   unmountCard() {
+    if (this.confirmButton && this.confirmHandler) {
+      this.confirmButton.removeEventListener("click", this.confirmHandler);
+    }
+    this.confirmButton = null;
+    this.confirmHandler = null;
     if (this.stopWatchingCardTheme) this.stopWatchingCardTheme();
     this.stopWatchingCardTheme = null;
     if (this.card) this.card.unmount();
@@ -127,31 +154,37 @@ const BeeleexStripeSetup = {
     this.cardContainer = null;
   },
 
-  async initStripe({ client_secret, publishable_key }) {
-    this.setStatus("Loading secure card form...");
+  async initStripe({ client_secret, publishable_key, locale, messages }) {
+    this.messages = messages;
     this.clientSecret = client_secret;
+    this.stripe = null;
+    this.locale = stripeLocale(locale);
+    this.setStatus(messages.loading);
+    this.setError("");
 
     try {
       const Stripe = await loadStripeJs();
-      this.stripe = Stripe(publishable_key);
+      if (this.messages !== messages) return;
+      this.stripe = Stripe(publishable_key, { locale: this.locale });
     } catch (_error) {
-      this.setError("Could not load Stripe.js");
+      if (this.messages === messages) this.showError(messages.unavailable);
       return;
     }
 
     // Wait a tick so the (now visible) modal container is in the DOM.
-    requestAnimationFrame(() => this.mountCard());
+    requestAnimationFrame(() => {
+      if (this.messages === messages) this.mountCard();
+    });
   },
 
   mountCard() {
     const container = this.el.querySelector("[data-beeleex-card-element]");
     const confirmButton = this.el.querySelector("[data-beeleex-confirm-card]");
-    this.confirmButton = confirmButton;
 
     if (!container || !confirmButton) return;
 
     if (!this.stripe) {
-      this.setError("Stripe could not be initialized. Check the publishable key.");
+      this.showError(this.messages.unavailable);
       return;
     }
 
@@ -161,111 +194,86 @@ const BeeleexStripeSetup = {
 
     let style;
     try {
-      const elements = this.stripe.elements();
+      const elements = this.stripe.elements({ locale: this.locale });
       style = readCardStyle(container);
       this.card = elements.create("card", { style });
       this.card.mount(container);
-    } catch (error) {
-      this.setError((error && error.message) || "Could not display the card form.");
+    } catch (_error) {
+      this.showError(this.messages.display_error);
       return;
     }
 
     this.cardContainer = container;
     this.stopWatchingCardTheme = watchCardTheme(container, this.card, style);
 
-    this.setStatus("Ready to save your card.");
+    this.setStatus(this.messages.ready);
     this.setError("");
 
-    this.card.on("change", (event) => this.setError(event.error ? event.error.message : ""));
+    this.card.on("change", ({ error }) => {
+      this.setError(error ? cardError(error, this.messages.validation_error) : "");
+    });
 
     // Avoid stacking duplicate click handlers across re-opens.
-    if (this.confirmHandler) confirmButton.removeEventListener("click", this.confirmHandler);
+    this.confirmButton = confirmButton;
     this.confirmHandler = () => this.confirmCard(confirmButton);
     confirmButton.addEventListener("click", this.confirmHandler);
   },
 
   async confirmCard(confirmButton) {
-    this.setStatus(this.getLoadingLabel(confirmButton, "Validating card..."));
-    console.log("[beeleex] confirmCard clicked", {
-      hasStripe: !!this.stripe,
-      hasClientSecret: !!this.clientSecret,
-      clientSecret: this.clientSecret
-    });
-
-    if (!this.stripe || !this.clientSecret) {
-      console.warn("[beeleex] confirmCard aborted: stripe or clientSecret missing");
-      this.setStatus("Stripe is not ready. Please try again.");
+    if (!this.stripe || !this.clientSecret || !this.card) {
+      this.showError(this.messages.not_ready);
       return;
     }
+    const clientSecret = this.clientSecret;
+    this.setStatus(confirmButton.getAttribute("data-beeleex-validating-label"));
     this.setLoading(confirmButton, true);
     this.setError("");
 
     let result;
     try {
-      result = await this.stripe.confirmCardSetup(this.clientSecret, {
+      result = await this.stripe.confirmCardSetup(clientSecret, {
         payment_method: {
           card: this.card,
           // Stripe metadata values must be strings.
           metadata: { beelee: "true" }
         }
       });
-    } catch (error) {
+    } catch (_error) {
+      if (this.confirmButton !== confirmButton || this.clientSecret !== clientSecret) return;
       this.setLoading(confirmButton, false);
-      const message = error && error.message ? error.message : "Could not validate the card.";
-      console.error("[beeleex] confirmCardSetup exception:", message);
-      this.setStatus(message);
-      this.setError(message);
+      this.showError(this.messages.validation_error);
       return;
     }
 
+    if (this.clientSecret !== clientSecret) return;
     this.setLoading(confirmButton, false);
 
-    console.log("[beeleex] confirmCardSetup result", {
-      error: result.error,
-      status: result.setupIntent && result.setupIntent.status,
-      payment_method: result.setupIntent && result.setupIntent.payment_method
-    });
-
     if (result.error) {
-      console.error("[beeleex] confirmCardSetup error:", result.error.message);
-      this.setError(result.error.message);
-      this.setStatus(result.error.message || "Could not validate the card.");
+      this.showError(cardError(result.error, this.messages.validation_error));
       return;
     }
 
     if (result.setupIntent && result.setupIntent.status === "succeeded") {
       this.setError("");
-      this.setStatus("Card validated. Saving payment method...");
-      console.log("[beeleex] pushing payment_method_added ->", result.setupIntent.payment_method);
+      this.setStatus(this.messages.saving);
       // Notify the owning LiveComponent so it can refresh its list.
       this.pushEventTo(this.el, "payment_method_added", {
         payment_method: result.setupIntent.payment_method
       });
     } else {
-      console.warn(
-        "[beeleex] setupIntent did not succeed; status =",
-        result.setupIntent && result.setupIntent.status
-      );
-      this.setStatus(
-        result.setupIntent && result.setupIntent.status
-          ? `Setup status: ${result.setupIntent.status}`
-          : "Could not save the card."
-      );
+      this.showError(this.messages.save_error);
     }
   },
 
   setLoading(button, loading) {
-    if (!button) return;
-    const label = button.getAttribute("data-beeleex-confirm-label") || "Save card";
-    const loadingLabel = button.getAttribute("data-beeleex-validating-label") || "Validating card...";
-
-    button.disabled = !!loading;
-    button.textContent = loading ? loadingLabel : label;
+    const label = loading ? "data-beeleex-validating-label" : "data-beeleex-confirm-label";
+    button.disabled = loading;
+    button.textContent = button.getAttribute(label);
   },
 
-  getLoadingLabel(button, fallback) {
-    if (!button) return fallback;
-    return button.getAttribute("data-beeleex-validating-label") || fallback;
+  showError(message) {
+    this.setStatus("");
+    this.setError(message);
   },
 
   setStatus(message) {

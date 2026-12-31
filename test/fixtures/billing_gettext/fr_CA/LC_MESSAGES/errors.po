@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Language: fr_CA\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "can't be blank"
+msgstr "doit être renseigné"
+
+msgid "%{count} retry left"
+msgid_plural "%{count} retries left"
+msgstr[0] "Il reste %{count} tentative"
+msgstr[1] "Il reste %{count} tentatives"

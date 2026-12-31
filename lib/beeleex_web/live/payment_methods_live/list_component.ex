@@ -22,6 +22,7 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
     * `:bu_token` - the signed-in user's Beelee token (for `bu-authorization`)
   """
   use BeeleexWeb, :live_component
+  import BeeleexWeb.ErrorHelpers, only: [billing_error: 2]
 
   require Logger
 
@@ -140,7 +141,11 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
             "message=#{inspect(message)}"
         )
 
-        assign(socket, payment_methods: [], loaded: true, error: message)
+        assign(socket,
+          payment_methods: [],
+          loaded: true,
+          error: billing_error(:list_payment_methods, message)
+        )
     end
   end
 
@@ -191,7 +196,9 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
          |> push_event("beeleex:init_stripe", %{
            client_secret: secret,
            publishable_key: key,
-           target: "##{socket.assigns.id}"
+           target: "##{socket.assigns.id}",
+           locale: Gettext.get_locale(BeeleexWeb.Gettext),
+           messages: card_messages()
          })}
 
       {:error, message} ->
@@ -203,7 +210,7 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
         {:noreply,
          socket
          |> assign(
-           error: message,
+           error: billing_error(:card_setup, message),
            notice: nil,
            form_status: nil,
            verification_payment_method_id: nil,
@@ -291,8 +298,8 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
         send(self(), {:payment_methods_updated, socket.assigns.company_id})
         {:noreply, load(socket)}
 
-      {:error, message} ->
-        {:noreply, assign(socket, :error, message)}
+      {:error, reason} ->
+        {:noreply, assign(socket, :error, billing_error(:update_payment_method, reason))}
     end
   end
 
@@ -365,15 +372,14 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
         </:col>
         <:col :let={pm} label={gettext("Expires")}><%= card_expiry(pm) %></:col>
         <:col :let={pm} label={gettext("Status")}>
-          <% status = payment_method_status(pm[:status]) %>
-          <.badge tone={pm_tone(status)}><%= status %></.badge>
+          <.badge tone={pm_tone(pm[:status])}><%= payment_method_label(pm[:status]) %></.badge>
         </:col>
         <:col :let={pm} label={gettext("Default")}>
           <.badge :if={pm[:default_payment_method]} tone={:success}><%= gettext("Default") %></.badge>
         </:col>
          <:action :let={pm}>
            <button
-             :if={!pm[:default_payment_method] && payment_method_status(pm[:status]) == "active"}
+             :if={!pm[:default_payment_method] && pm[:status] == "active"}
              type="button"
              phx-click="make_default"
              phx-value-id={pm[:id]}
@@ -384,9 +390,8 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
           </button>
         </:action>
         <:action :let={pm}>
-          <% status = payment_method_status(pm[:status]) %>
           <button
-           :if={status == "active"}
+           :if={pm[:status] == "active"}
             type="button"
             phx-click="deactivate"
             phx-value-id={pm[:id]}
@@ -397,7 +402,7 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
              <%= gettext("Deactivate") %>
            </button>
            <button
-             :if={status == "inactive"}
+             :if={pm[:status] == "inactive"}
              type="button"
              phx-click="reactivate"
              phx-value-id={pm[:id]}
@@ -422,7 +427,7 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
 
       <div :if={@adding} class="bx-modal">
         <div class="bx-modal__overlay" aria-hidden="true" phx-click="cancel_add" phx-target={@myself}></div>
-        <div class="bx-modal__content" role="dialog" aria-modal="true">
+        <div class="bx-modal__content" role="dialog" aria-modal="true" aria-label={gettext("Add a card")}>
           <h3 class="bx-subtitle"><%= gettext("Add a card") %></h3>
           <%!-- Stripe.js mounts its card element into this container --%>
           <div
@@ -467,15 +472,36 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
 
   # --- card display helpers -------------------------------------------------
 
-  defp payment_method_status("inactive"), do: "inactive"
-  defp payment_method_status(status), do: status
+  defp card_messages do
+    %{
+      loading: gettext("Loading secure card form..."),
+      unavailable: gettext("Could not load the secure card form."),
+      display_error: gettext("Could not display the card form."),
+      ready: gettext("Ready to save your card."),
+      not_ready: gettext("The card form is not ready. Please try again."),
+      validation_error: gettext("Could not validate the card."),
+      saving: gettext("Card validated. Saving payment method..."),
+      save_error: gettext("Could not save the card.")
+    }
+  end
+
+  defp payment_method_label("active"), do: gettext("Active")
+  defp payment_method_label("inactive"), do: gettext("Inactive")
+  defp payment_method_label(_), do: gettext("Unknown status")
 
   defp pm_tone("active"), do: :success
   defp pm_tone("inactive"), do: :danger
   defp pm_tone(_), do: :neutral
 
   defp card(pm), do: pm[:stripe_card] || %{}
-  defp card_brand(pm), do: card(pm)[:brand] || pm[:type] || "card"
+
+  defp card_brand(pm) do
+    case card(pm)[:brand] || pm[:type] do
+      type when type in [nil, "", "card"] -> gettext("card")
+      brand -> brand
+    end
+  end
+
   defp card_last4(pm), do: card(pm)[:last4] || "????"
 
   defp card_expiry(pm) do

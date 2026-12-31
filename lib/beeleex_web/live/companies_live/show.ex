@@ -16,6 +16,7 @@ defmodule BeeleexWeb.CompaniesLive.Show do
   forged event can't reach the API behind a section the host app disabled.
   """
   use BeeleexWeb, :live_view
+  import BeeleexWeb.ErrorHelpers, only: [billing_error: 2]
 
   alias BeeleexWeb.CompaniesLive.FormComponent
 
@@ -39,7 +40,8 @@ defmodule BeeleexWeb.CompaniesLive.Show do
 
   @impl true
   def handle_params(params, uri, socket) do
-    socket = assign(socket, :companies_path, companies_base(uri))
+    tail_segments = if socket.assigns.live_action == :edit, do: 2, else: 1
+    socket = assign(socket, :companies_path, Beeleex.Routes.billing_path(uri, tail_segments))
     {:noreply, apply_action(socket, socket.assigns.live_action, params)}
   end
 
@@ -60,9 +62,9 @@ defmodule BeeleexWeb.CompaniesLive.Show do
           |> assign(:page_title, company.name || gettext("Company"))
           |> assign(:company, company)
 
-        {:error, message} ->
+        {:error, reason} ->
           socket
-          |> put_flash(:error, message)
+          |> put_flash(:error, billing_error(:load_company, reason))
           |> push_navigate(to: socket.assigns.companies_path)
       end
     else
@@ -82,8 +84,8 @@ defmodule BeeleexWeb.CompaniesLive.Show do
          |> put_flash(:info, gettext("Company deleted"))
          |> push_navigate(to: socket.assigns.companies_path)}
 
-      {:error, message} ->
-        {:noreply, put_flash(socket, :error, message)}
+      {:error, reason} ->
+        {:noreply, put_flash(socket, :error, billing_error(:delete_company, reason))}
     end
   end
 
@@ -106,8 +108,8 @@ defmodule BeeleexWeb.CompaniesLive.Show do
          |> assign(:company, company)
          |> put_flash(:info, gettext("Project unlinked"))}
 
-      {:error, message} ->
-        {:noreply, put_flash(socket, :error, message)}
+      {:error, reason} ->
+        {:noreply, put_flash(socket, :error, billing_error(:unlink_project, reason))}
     end
   end
 
@@ -123,8 +125,8 @@ defmodule BeeleexWeb.CompaniesLive.Show do
          |> assign(:company, company)
          |> put_flash(:info, gettext("Project linked"))}
 
-      {:error, message} ->
-        {:noreply, put_flash(socket, :error, message)}
+      {:error, reason} ->
+        {:noreply, put_flash(socket, :error, billing_error(:link_project, reason))}
     end
   end
 
@@ -203,7 +205,7 @@ defmodule BeeleexWeb.CompaniesLive.Show do
           <dt><%= gettext("Registration number") %></dt>
           <dd><%= @company.registration_number %></dd>
           <dt><%= gettext("Solvency") %></dt>
-          <dd><%= @company.solvency_status %></dd>
+          <dd><%= solvency_label(@company.solvency_status) %></dd>
         </dl>
       </section>
 
@@ -251,7 +253,7 @@ defmodule BeeleexWeb.CompaniesLive.Show do
         />
       </section>
 
-      <.modal id="delete-modal">
+      <.modal id="delete-modal" label={gettext("Delete company")}>
         <h3 class="bx-subtitle"><%= gettext("Delete company") %></h3>
         <p><%= gettext("This action cannot be undone. Continue?") %></p>
         <div class="bx-modal__actions">
@@ -265,11 +267,5 @@ defmodule BeeleexWeb.CompaniesLive.Show do
       </.modal>
     </div>
     """
-  end
-
-  defp companies_base(uri) do
-    %URI{path: path} = URI.parse(uri)
-    [head | _] = String.split(path, "/companies")
-    head <> "/companies"
   end
 end

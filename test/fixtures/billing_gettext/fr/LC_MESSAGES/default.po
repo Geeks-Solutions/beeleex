@@ -1,0 +1,9 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+
+msgid "Companies"
+msgstr "Comptes professionnels"
+
+msgid "Page %{page} of %{count}"
+msgstr "%{page} / %{count}"

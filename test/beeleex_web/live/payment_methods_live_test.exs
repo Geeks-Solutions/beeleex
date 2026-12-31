@@ -53,6 +53,27 @@ defmodule BeeleexWeb.PaymentMethodsLiveTest do
     assert html =~ "12/2030"
   end
 
+  test "translates status labels without using them to decide available actions", %{conn: conn} do
+    methods = [
+      payment_method(),
+      payment_method(%{id: 6, status: "inactive"}),
+      payment_method(%{id: 7, status: "unrecognized"})
+    ]
+
+    stub(Beeleex.ApiMock, :get_payment_methods, fn _, _ ->
+      {:ok, %{payment_methods: methods, total: 3}}
+    end)
+
+    {:ok, view, _} = conn |> init_test_session(%{"locale" => "fr"}) |> live("/companies/1")
+
+    assert has_element?(view, "td > .bx-badge", "Actif")
+    assert has_element?(view, "td > .bx-badge", "Inactif")
+    assert has_element?(view, "td > .bx-badge", "Statut inconnu")
+    assert has_element?(view, "button[phx-click=deactivate][phx-value-id=5]")
+    assert has_element?(view, "button[phx-click=reactivate][phx-value-id=6]")
+    refute has_element?(view, "button[phx-value-id=7]")
+  end
+
   test "making a method default reloads the list", %{conn: conn} do
     Process.delete(:get_payment_methods_calls)
 
@@ -121,7 +142,7 @@ defmodule BeeleexWeb.PaymentMethodsLiveTest do
       {:ok, %{client_secret: "seti_secret_123", publishable_key: "pk_test_1", verified: true}}
     end)
 
-    {:ok, view, _html} = live(conn, "/companies/1")
+    {:ok, view, _html} = conn |> init_test_session(%{"locale" => "fr"}) |> live("/companies/1")
 
     view
     |> element("button[phx-click=add_payment_method]")
@@ -129,7 +150,9 @@ defmodule BeeleexWeb.PaymentMethodsLiveTest do
 
     assert_push_event(view, "beeleex:init_stripe", %{
       client_secret: "seti_secret_123",
-      publishable_key: "pk_test_1"
+      publishable_key: "pk_test_1",
+      locale: "fr",
+      messages: %{ready: "Vous pouvez maintenant enregistrer votre carte."}
     })
   end
 
@@ -259,23 +282,24 @@ defmodule BeeleexWeb.PaymentMethodsLiveTest do
     refute final_html =~ "Card attached and is being verified with a 1 EUR authorization"
   end
 
-  test "adding a payment method shows the API error on setup intent failure", %{conn: conn} do
+  test "adding a payment method shows a localized message on setup intent failure", %{conn: conn} do
     stub(Beeleex.ApiMock, :get_payment_methods, fn _token, _opts ->
       {:ok, %{payment_methods: [], total: 0, count: 0}}
     end)
 
     expect(Beeleex.ApiMock, :request_setup_intent, fn _token, 1 ->
-      {:error, "Could not start card setup"}
+      {:error, "internal setup error"}
     end)
 
-    {:ok, view, _html} = live(conn, "/companies/1")
+    {:ok, view, _html} = conn |> init_test_session(%{"locale" => "fr"}) |> live("/companies/1")
 
     html =
       view
       |> element("button[phx-click=add_payment_method]")
       |> render_click()
 
-    assert html =~ "Could not start card setup"
+    assert html =~ "Impossible de commencer l’enregistrement de la carte."
+    refute html =~ "internal setup error"
   end
 
   test "deactivating a method calls the API", %{conn: conn} do

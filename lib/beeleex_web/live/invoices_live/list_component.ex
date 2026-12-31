@@ -14,6 +14,9 @@ defmodule BeeleexWeb.InvoicesLive.ListComponent do
     * `:companies_path` - base path used to build invoice detail links
   """
   use BeeleexWeb, :live_component
+  import BeeleexWeb.ErrorHelpers, only: [billing_error: 2]
+
+  alias BeeleexWeb.Formatting
   import BeeleexWeb.InvoicesLive.Components
 
   @page_size 10
@@ -54,14 +57,14 @@ defmodule BeeleexWeb.InvoicesLive.ListComponent do
         |> assign(invoices: invoices, total: total, page: page, size: @page_size, loaded: true)
         |> assign(error: nil)
 
-      {:error, message} ->
+      {:error, reason} ->
         assign(socket,
           invoices: [],
           total: 0,
           page: page,
           size: @page_size,
           loaded: true,
-          error: message
+          error: billing_error(:list_invoices, reason)
         )
     end
   end
@@ -80,14 +83,14 @@ defmodule BeeleexWeb.InvoicesLive.ListComponent do
           <%= invoice_title(invoice) %>
           <p><%= gettext("Internal ID: %{id}", id: invoice.id) %></p>
         </:col>
-        <:col :let={invoice} label={gettext("Type")}><%= invoice.type %></:col>
+        <:col :let={invoice} label={gettext("Type")}><%= invoice_type(invoice.type) %></:col>
         <:col :let={invoice} label={gettext("Status")}>
           <.badge tone={invoice_status_tone(invoice.status)}><%= payment_status(invoice.status) %></.badge>
           <p><%= accounting_status(invoice.accounting_data_status) %></p>
         </:col>
         <:col :let={invoice} label={gettext("Cycle")}><%= invoice.cycle %></:col>
-        <:col :let={invoice} label={gettext("Issued at (UTC)")}><%= known(invoice.issued_at) %></:col>
-        <:col :let={invoice} label={gettext("Due date")}><%= known(invoice.due_date) %></:col>
+        <:col :let={invoice} label={gettext("Issued at (UTC)")}><%= known(Formatting.date(invoice.issued_at)) %></:col>
+        <:col :let={invoice} label={gettext("Due date")}><%= known(Formatting.date(invoice.due_date)) %></:col>
         <:col :let={invoice} label={gettext("Original total")}>
           <%= money(invoice.amount_with_tax, invoice) %>
         </:col>
@@ -107,7 +110,7 @@ defmodule BeeleexWeb.InvoicesLive.ListComponent do
         </:action>
       </.table>
 
-      <nav :if={@page_count > 1} class="bx-pagination">
+      <nav :if={@page_count > 1} class="bx-pagination" aria-label={gettext("Pagination")}>
         <button
           :if={@page > 1}
           type="button"

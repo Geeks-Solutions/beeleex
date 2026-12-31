@@ -46,7 +46,8 @@ defmodule Beeleex.Routes do
 
   | Option | Applies to | Default |
   |--------|------------|---------|
-  | `:scope` | all routes | `"/beeleex"` |
+  | `:scope` | API routes and billing pages unless `:live_scope` is set | `"/beeleex"` |
+  | `:live_scope` | billing pages only; may include a `:locale` path parameter | defaults to `:scope` |
   | `:live` | mount the billing pages | `false` |
   | `:pipe_through` | the `verify_token` API route | `[]` |
   | `:live_pipe_through` | the billing pages (after `:beeleex_browser`) — use for auth | `[]` |
@@ -76,6 +77,20 @@ defmodule Beeleex.Routes do
   config :beeleex, :live_layout, {MyAppWeb.Layouts, :beeleex}
   ```
 
+  ### Host locale
+
+  The billing pages resolve their locale on each mount, after the host's
+  `on_mount` hooks. In order, Beeleex tries the configured resolver, the host
+  session's locale, an explicitly set global Gettext locale, the configured
+  default, then English. Regional variants can fall back to their base language.
+
+  Set `config :beeleex, :default_locale, "fr"` for a French fallback.
+  Configure `:locale_session_key` (defaults to `"locale"`) or set
+  `:locale_resolver` to `{Module, :function}`. The resolver receives
+  `(params, session, socket)` and returns a locale string or `nil`. A host
+  that only sets its own Gettext backend can return
+  `Gettext.get_locale(MyAppWeb.Gettext)` from this callback.
+
   ### Requirements for the host app
 
   * Your endpoint must serve the LiveView socket:
@@ -86,6 +101,7 @@ defmodule Beeleex.Routes do
 
   defmacro __using__(options \\ []) do
     scoped = Keyword.get(options, :scope, "/beeleex")
+    live_scope = Keyword.get(options, :live_scope, scoped)
     api_pipes = [:beeleex_api] ++ Keyword.get(options, :pipe_through, [])
     browser_pipes = [:beeleex_browser] ++ Keyword.get(options, :live_pipe_through, [])
     live? = Keyword.get(options, :live, false)
@@ -119,13 +135,13 @@ defmodule Beeleex.Routes do
       end
 
       if unquote(live?) do
-        scope unquote(scoped), BeeleexWeb do
+        scope unquote(live_scope), BeeleexWeb do
           pipe_through(unquote(browser_pipes))
 
           live_session unquote(live_session_name),
             root_layout: unquote(root_layout),
-            on_mount: unquote(on_mount),
-            session: %{"beeleex_api_module" => unquote(api_module)} do
+            on_mount: unquote(on_mount) ++ [BeeleexWeb.Locale],
+            session: {BeeleexWeb.LiveSession, :session, [unquote(api_module)]} do
             live("/companies", CompaniesLive.Index, :index)
             live("/companies/new", CompaniesLive.Show, :new)
             live("/companies/:id", CompaniesLive.Show, :show)
@@ -135,5 +151,16 @@ defmodule Beeleex.Routes do
         end
       end
     end
+  end
+
+  @doc "Returns the billing request path with the given number of tail segments removed."
+  def billing_path(uri, tail_segments \\ 0) do
+    uri
+    |> URI.parse()
+    |> Map.fetch!(:path)
+    |> String.trim_trailing("/")
+    |> String.split("/")
+    |> Enum.drop(-tail_segments)
+    |> Enum.join("/")
   end
 end

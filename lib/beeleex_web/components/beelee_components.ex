@@ -16,7 +16,10 @@ defmodule BeeleexWeb.BeeleeComponents do
   use Phoenix.Component
 
   alias Phoenix.LiveView.JS
-  use Gettext, backend: BeeleexWeb.Gettext
+  import BeeleexWeb.ErrorHelpers, only: [translate_error: 1]
+  import BeeleexWeb.Translations
+
+  alias BeeleexWeb.Formatting
 
   @doc """
   A generic data table.
@@ -95,7 +98,7 @@ defmodule BeeleexWeb.BeeleeComponents do
     assigns = assign(assigns, :page_count, page_count)
 
     ~H"""
-    <nav :if={@page_count > 1} class="bx-pagination" aria-label="Pagination">
+    <nav :if={@page_count > 1} class="bx-pagination" aria-label={gettext("Pagination")}>
       <.link :if={@page > 1} patch={@path.(@page - 1)} class="bx-btn bx-btn--ghost">
         <%= gettext("Previous") %>
       </.link>
@@ -157,13 +160,14 @@ defmodule BeeleexWeb.BeeleeComponents do
   attr :id, :string, required: true
   attr :show, :boolean, default: false
   attr :on_cancel, JS, default: %JS{}
+  attr :label, :string, default: nil
   slot :inner_block, required: true
 
   def modal(assigns) do
     ~H"""
     <div id={@id} class="bx-modal" hidden={!@show} phx-mounted={@show && show_modal(@id)}>
       <div class="bx-modal__overlay" aria-hidden="true" phx-click={hide_modal(@on_cancel, @id)}></div>
-      <div class="bx-modal__content" role="dialog" aria-modal="true">
+      <div class="bx-modal__content" role="dialog" aria-modal="true" aria-label={@label}>
         <button
           type="button"
           class="bx-modal__close"
@@ -237,7 +241,8 @@ defmodule BeeleexWeb.BeeleeComponents do
 
   @doc """
   Format exact minor units (an integer or base-10 integer string) at the stored
-  scale, e.g. `1050` / `2` -> `"10.50"`. No floating-point conversion or rounding.
+  scale, e.g. `1050` / `2` -> `"10.50"` in English. No floating-point conversion
+  or rounding.
   Unknown amounts/scales and invalid values render as `—`. Omitting the scale
   retains the two-place convenience default; an explicitly null scale is unknown.
   """
@@ -257,20 +262,30 @@ defmodule BeeleexWeb.BeeleeComponents do
     sign = if amount < 0, do: "-", else: ""
     digits = amount |> abs() |> Integer.to_string() |> String.pad_leading(decimal_places + 1, "0")
 
-    if decimal_places == 0 do
-      sign <> digits
-    else
-      {whole, fraction} = String.split_at(digits, -decimal_places)
-      sign <> whole <> "." <> fraction
-    end
+    Formatting.decimal(sign <> decimal_digits(digits, decimal_places))
   end
 
   def format_amount(_amount, _decimal_places), do: "—"
 
+  defp decimal_digits(digits, 0), do: digits
+
+  defp decimal_digits(digits, scale) do
+    {whole, fraction} = String.split_at(digits, -scale)
+    whole <> "." <> fraction
+  end
+
   @doc "Format money with an explicit currency label; never assume a currency."
   def format_money(amount, decimal_places, currency) do
     label = if currency in [nil, ""], do: gettext("currency unknown"), else: currency
-    format_amount(amount, decimal_places) <> " " <> label
+    format_amount(amount, decimal_places) <> Formatting.currency_space() <> label
+  end
+
+  @doc "Formats a tax percentage stored in hundredths of a percentage point."
+  def format_percent(rate) do
+    case format_amount(rate, 2) do
+      "—" -> "—"
+      amount -> amount <> Formatting.percent_space() <> "%"
+    end
   end
 
   @doc """
@@ -295,6 +310,13 @@ defmodule BeeleexWeb.BeeleeComponents do
 
   def invoice_status_tone(_status), do: :neutral
 
+  @doc "Displays the translated label for a company solvency status."
+  def solvency_label("solvent"), do: gettext("Solvent")
+  def solvency_label("at_risk"), do: gettext("At risk")
+  def solvency_label("insolvent"), do: gettext("Insolvent")
+  def solvency_label("blocked"), do: gettext("Blocked")
+  def solvency_label(_), do: gettext("Unknown status")
+
   @doc "Shows a modal by id."
   def show_modal(js \\ %JS{}, id) when is_binary(id) do
     JS.remove_attribute(js, "hidden", to: "##{id}")
@@ -304,14 +326,4 @@ defmodule BeeleexWeb.BeeleeComponents do
   def hide_modal(js \\ %JS{}, id) do
     JS.set_attribute(js, {"hidden", "hidden"}, to: "##{id}")
   end
-
-  defp translate_error({msg, opts}) do
-    if count = opts[:count] do
-      Gettext.dngettext(BeeleexWeb.Gettext, "errors", msg, msg, count, opts)
-    else
-      Gettext.dgettext(BeeleexWeb.Gettext, "errors", msg, opts)
-    end
-  end
-
-  defp translate_error(msg) when is_binary(msg), do: msg
 end

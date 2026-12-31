@@ -10,6 +10,12 @@ config :beeleex, BeeleexWeb.Endpoint,
   secret_key_base: "jaWKVF4g81tycpRQ5m3zcu/cOHYPrsmAmYBG5tbropuQx6Wj5E2PeHmGw8jYJWLs",
   server: false
 
+config :beeleex, BeeleexWeb.HostLocaleIntegrationTest.HostEndpoint,
+  secret_key_base: String.duplicate("billing-fixture-", 6),
+  live_view: [signing_salt: "host-live"],
+  pubsub_server: Beeleex.PubSub,
+  server: false
+
 # Print only warnings and errors during test
 config :logger, level: :warning
 

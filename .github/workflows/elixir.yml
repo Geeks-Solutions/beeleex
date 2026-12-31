@@ -39,5 +39,9 @@ jobs:
       run: mix deps.get
     - name: Run tests
       run: mix test
+    - name: Test the Stripe hook
+      run: node --test test/js/beeleex_hooks_test.mjs
     - name: Run Code quality checks
       run: mix q
+    - name: Check Gettext templates
+      run: mix gettext.extract --check-up-to-date

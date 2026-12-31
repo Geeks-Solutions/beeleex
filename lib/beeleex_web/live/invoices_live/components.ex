@@ -1,6 +1,7 @@
 defmodule BeeleexWeb.InvoicesLive.Components do
   @moduledoc "Presentation of stored invoice facts, without live-party or currency fallbacks."
   use BeeleexWeb, :html
+  alias BeeleexWeb.Formatting
 
   def invoice_title(%{invoice_reference: reference}) when reference not in [nil, ""],
     do: gettext("Invoice %{reference}", reference: reference)
@@ -25,7 +26,14 @@ defmodule BeeleexWeb.InvoicesLive.Components do
   def payment_status("payment_retrying"), do: gettext("Retrying payment")
   def payment_status("payment_queued"), do: gettext("Payment queued")
   def payment_status("paid"), do: gettext("Paid")
-  def payment_status(status), do: known(status)
+  def payment_status("pending"), do: gettext("Pending")
+  def payment_status("failed"), do: gettext("Failed")
+  def payment_status("unpaid"), do: gettext("Unpaid")
+  def payment_status(_), do: gettext("Unknown status")
+
+  def invoice_type("subscription"), do: gettext("subscription")
+  def invoice_type("onetime"), do: gettext("onetime")
+  def invoice_type(type), do: known(type)
 
   def known(value) when value in [nil, ""], do: gettext("Not recorded")
   def known(value), do: to_string(value)
@@ -96,7 +104,7 @@ defmodule BeeleexWeb.InvoicesLive.Components do
         <.fact label={gettext("Original tax")}>
           <%= money(@invoice.tax_amount, @invoice) %>
           <small :if={@invoice.tax_rate && @invoice.accounting_data_status != "DRAFT"}>
-            <%= gettext("Aggregate rate: %{rate}", rate: tax_rate(@invoice.tax_rate)) %>
+            <%= gettext("Aggregate rate: %{rate}", rate: format_percent(@invoice.tax_rate)) %>
           </small>
         </.fact>
         <.fact label={gettext("Original total")} value={money(@invoice.amount_with_tax, @invoice)} class="bx-invoice__gross" />
@@ -121,7 +129,7 @@ defmodule BeeleexWeb.InvoicesLive.Components do
         </.fact>
         <.fact label={gettext("Exchange rate (reporting units per invoice unit)")}>
           <%= if @invoice.exchange_rate && @invoice.currency && @invoice.seller_currency do %>
-            1 <%= @invoice.currency %> = <%= @invoice.exchange_rate %> <%= @invoice.seller_currency %>
+            <%= format_money(1, 0, @invoice.currency) %> = <%= Formatting.decimal(@invoice.exchange_rate) %><%= Formatting.currency_space() %><%= @invoice.seller_currency %>
           <% else %>
             <%= gettext("Not recorded") %>
           <% end %>
@@ -145,9 +153,6 @@ defmodule BeeleexWeb.InvoicesLive.Components do
   defp reporting_money(amount, invoice),
     do: format_money(amount, invoice.seller_decimal_places, invoice.seller_currency)
 
-  defp tax_rate(nil), do: "—"
-  defp tax_rate(rate), do: format_amount(rate, 2) <> "%"
-
   attr :invoice, Beeleex.Invoice, required: true
 
   def lines(assigns) do
@@ -169,7 +174,7 @@ defmodule BeeleexWeb.InvoicesLive.Components do
         <:col :let={line} label={gettext("Net")}><%= money(line.net, @invoice) %></:col>
         <:col :let={line} label={gettext("Tax")}>
           <%= money(line.tax, @invoice) %>
-          <small><%= tax_rate(line.tax_rate) %></small>
+          <small><%= format_percent(line.tax_rate) %></small>
         </:col>
         <:col :let={line} label={gettext("Gross")}><%= money(line.gross, @invoice) %></:col>
       </.table>

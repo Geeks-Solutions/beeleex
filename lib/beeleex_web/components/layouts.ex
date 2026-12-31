@@ -16,12 +16,12 @@ defmodule BeeleexWeb.Layouts do
   def root(assigns) do
     ~H"""
     <!DOCTYPE html>
-    <html lang="en">
+    <html lang={String.replace(assigns[:beeleex_locale] || Gettext.get_locale(BeeleexWeb.Gettext), "_", "-")}>
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="csrf-token" content={Plug.CSRFProtection.get_csrf_token()} />
-        <title><%= assigns[:page_title] || "Beelee Billing" %></title>
+        <title><%= assigns[:page_title] || gettext("Beelee Billing") %></title>
         <link phx-track-static rel="stylesheet" href="/beeleex/beeleex.css" />
         <script defer type="text/javascript" src="/assets/app.js">
         </script>

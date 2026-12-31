@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+
+msgid "Companies"
+msgstr "Empresas"

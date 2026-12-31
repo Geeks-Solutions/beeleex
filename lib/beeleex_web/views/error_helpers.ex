@@ -1,33 +1,43 @@
 defmodule BeeleexWeb.ErrorHelpers do
   @moduledoc """
-  Conveniences for translating and building error messages.
+  Presentation messages for form validation and billing API failures.
   """
 
+  import BeeleexWeb.Translations
+  alias BeeleexWeb.Translations
+
+  @billing_errors %{
+    list_companies: dgettext_noop("errors", "Could not load companies."),
+    load_company: dgettext_noop("errors", "Could not load the company."),
+    create_company: dgettext_noop("errors", "Could not create the company."),
+    update_company: dgettext_noop("errors", "Could not update the company."),
+    delete_company: dgettext_noop("errors", "Could not delete the company."),
+    link_project: dgettext_noop("errors", "Could not link the project."),
+    unlink_project: dgettext_noop("errors", "Could not unlink the project."),
+    list_invoices: dgettext_noop("errors", "Could not load invoices."),
+    load_invoice: dgettext_noop("errors", "Could not load the invoice."),
+    list_payment_methods: dgettext_noop("errors", "Could not load payment methods."),
+    card_setup: dgettext_noop("errors", "Could not start card setup."),
+    update_payment_method: dgettext_noop("errors", "Could not update the payment method.")
+  }
+
   @doc """
-  Translates an error message using gettext.
+  Translates an Ecto validation error, or returns an already formatted message.
   """
   def translate_error({msg, opts}) do
-    # When using gettext, we typically pass the strings we want
-    # to translate as a static argument:
-    #
-    #     # Translate "is invalid" in the "errors" domain
-    #     dgettext("errors", "is invalid")
-    #
-    #     # Translate the number of files with plural rules
-    #     dngettext("errors", "1 file", "%{count} files", count)
-    #
-    # Because the error messages we show in our forms and APIs
-    # are defined inside Ecto, we need to translate them dynamically.
-    # This requires us to call the Gettext module passing our gettext
-    # backend as first argument.
-    #
-    # Note we use the "errors" domain, which means translations
-    # should be written to the errors.po file. The :count option is
-    # set by Ecto and indicates we should also apply plural rules.
-    if count = opts[:count] do
-      Gettext.dngettext(BeeleexWeb.Gettext, "errors", msg, msg, count, opts)
-    else
-      Gettext.dgettext(BeeleexWeb.Gettext, "errors", msg, opts)
+    case opts[:count] do
+      count when is_integer(count) -> Translations.plural("errors", msg, msg, count, opts)
+      _ -> Translations.translate("errors", msg, opts)
     end
+  end
+
+  def translate_error(msg) when is_binary(msg), do: msg
+
+  @doc "Returns an operation-specific user-facing message without exposing API details."
+  def billing_error(:load_invoice, "no_match"), do: dgettext("errors", "Invoice not found.")
+  def billing_error(:list_invoices, "no_match"), do: dgettext("errors", "No invoices found.")
+
+  def billing_error(operation, _reason) do
+    Translations.translate("errors", Map.fetch!(@billing_errors, operation))
   end
 end

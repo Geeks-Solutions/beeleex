@@ -3,7 +3,10 @@ defmodule BeeleexWeb.InvoicesLive.Show do
   Read-only view of a single invoice.
   """
   use BeeleexWeb, :live_view
+  import BeeleexWeb.ErrorHelpers, only: [billing_error: 2]
   import BeeleexWeb.InvoicesLive.Components
+
+  alias BeeleexWeb.Formatting
 
   @impl true
   def mount(_params, session, socket) do
@@ -19,8 +22,8 @@ defmodule BeeleexWeb.InvoicesLive.Show do
   defp api_module(session), do: Map.get(session, "beeleex_api_module", Beeleex.Api)
 
   @impl true
-  def handle_params(%{"id" => company_id, "invoice_id" => invoice_id}, uri, socket) do
-    company_path = companies_base(uri) <> "/#{company_id}"
+  def handle_params(%{"invoice_id" => invoice_id}, uri, socket) do
+    company_path = Beeleex.Routes.billing_path(uri, 2)
 
     case socket.assigns.api_module.get_invoice(socket.assigns.bu_token, invoice_id) do
       {:ok, invoice} ->
@@ -30,10 +33,10 @@ defmodule BeeleexWeb.InvoicesLive.Show do
          |> assign(:company_path, company_path)
          |> assign(:invoice, invoice)}
 
-      {:error, message} ->
+      {:error, reason} ->
         {:noreply,
          socket
-         |> put_flash(:error, message)
+         |> put_flash(:error, billing_error(:load_invoice, reason))
          |> push_navigate(to: company_path)}
     end
   end
@@ -68,14 +71,14 @@ defmodule BeeleexWeb.InvoicesLive.Show do
         </div>
 
         <dl class="bx-invoice__facts bx-invoice-summary">
-          <.fact label={gettext("Issued at (UTC)")} value={@invoice.issued_at} />
-          <.fact label={gettext("Tax point date")} value={@invoice.tax_point_date} />
-          <.fact label={gettext("Due date")} value={@invoice.due_date} />
+          <.fact label={gettext("Issued at (UTC)")} value={Formatting.date(@invoice.issued_at)} />
+          <.fact label={gettext("Tax point date")} value={Formatting.date(@invoice.tax_point_date)} />
+          <.fact label={gettext("Due date")} value={Formatting.date(@invoice.due_date)} />
           <.fact :if={@invoice.beginning || @invoice.end} label={gettext("Billing period")}>
-            <%= known(@invoice.beginning) %> → <%= known(@invoice.end) %>
+            <%= known(Formatting.date(@invoice.beginning)) %> → <%= known(Formatting.date(@invoice.end)) %>
           </.fact>
           <.fact label={gettext("Type / cycle")}>
-            <%= known(@invoice.type) %>
+            <%= invoice_type(@invoice.type) %>
             <%= if @invoice.cycle, do: " / #{@invoice.cycle}" %>
           </.fact>
           <.fact label={gettext("Invoice currency / decimal places")}>
@@ -87,7 +90,7 @@ defmodule BeeleexWeb.InvoicesLive.Show do
 
         <div class="bx-invoice__settlement">
           <dl class="bx-invoice__facts">
-            <.fact label={gettext("Settled at")} value={@invoice.closing_date} />
+            <.fact label={gettext("Settled at")} value={Formatting.date(@invoice.closing_date)} />
           </dl>
           <.totals invoice={@invoice} />
         </div>
@@ -98,17 +101,11 @@ defmodule BeeleexWeb.InvoicesLive.Show do
           <dl class="bx-invoice__facts">
             <.fact label={gettext("Official number")} value={@invoice.invoice_number} />
             <.fact label={gettext("Internal ID")} value={@invoice.id} />
-            <.fact label={gettext("Record created at")} value={@invoice.inserted_at} />
+            <.fact label={gettext("Record created at")} value={Formatting.date(@invoice.inserted_at)} />
           </dl>
         </footer>
       </article>
     </div>
     """
-  end
-
-  defp companies_base(uri) do
-    %URI{path: path} = URI.parse(uri)
-    [head | _] = String.split(path, "/companies")
-    head <> "/companies"
   end
 end

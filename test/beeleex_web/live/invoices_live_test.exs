@@ -164,6 +164,35 @@ defmodule BeeleexWeb.InvoicesLiveTest do
   end
 
   describe "invoice detail" do
+    test "renders French invoice labels, dates and amounts consistently", %{conn: conn} do
+      stub(Beeleex.ApiMock, :get_company, fn _, _ -> {:ok, company()} end)
+
+      stub(Beeleex.ApiMock, :get_invoices, fn _, _ ->
+        {:ok, %{invoices: [invoice()], total: 1}}
+      end)
+
+      stub(Beeleex.ApiMock, :get_invoice, fn _, "42" -> {:ok, invoice()} end)
+      conn = init_test_session(conn, %{"locale" => "fr"})
+
+      {:ok, view, html} = live(conn, "/companies/1/invoices/42")
+
+      assert has_element?(view, "h1", "Facture BU-2026-11-42")
+      assert has_element?(view, "#invoice-seller h2", "Émis par · Vendeur")
+      assert has_element?(view, ".bx-invoice__status .bx-badge", "Payée")
+      assert html =~ "Totaux de la facture"
+      assert html =~ "abonnement"
+      assert html =~ "10 Original Street"
+      assert html =~ "10,00\u00A0USD"
+      assert html =~ "12,00\u00A0USD"
+      assert html =~ "20,00\u00A0%"
+      assert html =~ "27/11/2026 10:20:30 UTC"
+      refute html =~ "Outstanding balance"
+
+      {:ok, _, list} = live(conn, "/companies/1")
+      assert list =~ "27/11/2026 10:20:30 UTC"
+      assert list =~ "12,00\u00A0USD"
+    end
+
     test "renders a single invoice", %{conn: conn} do
       stub(Beeleex.ApiMock, :get_invoice, fn _token, "42" -> {:ok, invoice()} end)
 
