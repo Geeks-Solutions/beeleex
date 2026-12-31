@@ -142,7 +142,7 @@ defmodule BeeleexWeb.PaymentMethodsLiveTest do
       {:ok, %{client_secret: "seti_secret_123", publishable_key: "pk_test_1", verified: true}}
     end)
 
-    {:ok, view, _html} = live(conn, "/companies/1")
+    {:ok, view, _html} = conn |> init_test_session(%{"locale" => "fr"}) |> live("/companies/1")
 
     view
     |> element("button[phx-click=add_payment_method]")
@@ -150,7 +150,9 @@ defmodule BeeleexWeb.PaymentMethodsLiveTest do
 
     assert_push_event(view, "beeleex:init_stripe", %{
       client_secret: "seti_secret_123",
-      publishable_key: "pk_test_1"
+      publishable_key: "pk_test_1",
+      locale: "fr",
+      messages: %{ready: "Vous pouvez maintenant enregistrer votre carte."}
     })
   end
 

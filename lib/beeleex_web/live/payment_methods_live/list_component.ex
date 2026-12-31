@@ -196,7 +196,9 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
          |> push_event("beeleex:init_stripe", %{
            client_secret: secret,
            publishable_key: key,
-           target: "##{socket.assigns.id}"
+           target: "##{socket.assigns.id}",
+           locale: Gettext.get_locale(BeeleexWeb.Gettext),
+           messages: card_messages()
          })}
 
       {:error, message} ->
@@ -469,6 +471,19 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
   end
 
   # --- card display helpers -------------------------------------------------
+
+  defp card_messages do
+    %{
+      loading: gettext("Loading secure card form..."),
+      unavailable: gettext("Could not load the secure card form."),
+      display_error: gettext("Could not display the card form."),
+      ready: gettext("Ready to save your card."),
+      not_ready: gettext("The card form is not ready. Please try again."),
+      validation_error: gettext("Could not validate the card."),
+      saving: gettext("Card validated. Saving payment method..."),
+      save_error: gettext("Could not save the card.")
+    }
+  end
 
   defp payment_method_label("active"), do: gettext("Active")
   defp payment_method_label("inactive"), do: gettext("Inactive")

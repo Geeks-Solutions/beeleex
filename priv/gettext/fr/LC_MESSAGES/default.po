@@ -749,3 +749,43 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "card"
 msgstr ""
+
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Card validated. Saving payment method..."
+msgstr "Carte validée. Enregistrement du moyen de paiement…"
+
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Could not display the card form."
+msgstr "Impossible d’afficher le formulaire de carte."
+
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Could not load the secure card form."
+msgstr "Impossible de charger le formulaire sécurisé de carte."
+
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Could not save the card."
+msgstr "Impossible d’enregistrer la carte."
+
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Could not validate the card."
+msgstr "Impossible de valider la carte."
+
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Loading secure card form..."
+msgstr "Chargement du formulaire sécurisé de carte…"
+
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Ready to save your card."
+msgstr "Vous pouvez maintenant enregistrer votre carte."
+
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "The card form is not ready. Please try again."
+msgstr "Le formulaire de carte n’est pas prêt. Veuillez réessayer."
