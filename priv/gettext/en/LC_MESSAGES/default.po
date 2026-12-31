@@ -789,3 +789,13 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "The card form is not ready. Please try again."
 msgstr ""
+
+#: lib/beeleex_web/live/invoices_live/components.ex
+#, elixir-autogen, elixir-format
+msgid "onetime"
+msgstr ""
+
+#: lib/beeleex_web/live/invoices_live/components.ex
+#, elixir-autogen, elixir-format
+msgid "subscription"
+msgstr ""

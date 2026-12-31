@@ -30,6 +30,10 @@ defmodule BeeleexWeb.InvoicesLive.Components do
   def payment_status("unpaid"), do: gettext("Unpaid")
   def payment_status(_), do: gettext("Unknown status")
 
+  def invoice_type("subscription"), do: gettext("subscription")
+  def invoice_type("onetime"), do: gettext("onetime")
+  def invoice_type(type), do: known(type)
+
   def known(value) when value in [nil, ""], do: gettext("Not recorded")
   def known(value), do: to_string(value)
 

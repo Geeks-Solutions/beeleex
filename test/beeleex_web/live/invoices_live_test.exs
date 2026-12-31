@@ -164,6 +164,22 @@ defmodule BeeleexWeb.InvoicesLiveTest do
   end
 
   describe "invoice detail" do
+    test "renders invoice labels in French without translating stored facts", %{conn: conn} do
+      stub(Beeleex.ApiMock, :get_invoice, fn _, "42" -> {:ok, invoice()} end)
+
+      {:ok, view, html} =
+        conn |> init_test_session(%{"locale" => "fr"}) |> live("/companies/1/invoices/42")
+
+      assert has_element?(view, "h1", "Facture BU-2026-11-42")
+      assert has_element?(view, "#invoice-seller h2", "Émis par · Vendeur")
+      assert has_element?(view, ".bx-invoice__status .bx-badge", "Payée")
+      assert html =~ "Totaux de la facture"
+      assert html =~ "abonnement"
+      assert html =~ "10 Original Street"
+      assert html =~ "USD"
+      refute html =~ "Outstanding balance"
+    end
+
     test "renders a single invoice", %{conn: conn} do
       stub(Beeleex.ApiMock, :get_invoice, fn _token, "42" -> {:ok, invoice()} end)
 

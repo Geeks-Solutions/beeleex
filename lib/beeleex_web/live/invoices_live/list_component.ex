@@ -81,7 +81,7 @@ defmodule BeeleexWeb.InvoicesLive.ListComponent do
           <%= invoice_title(invoice) %>
           <p><%= gettext("Internal ID: %{id}", id: invoice.id) %></p>
         </:col>
-        <:col :let={invoice} label={gettext("Type")}><%= invoice.type %></:col>
+        <:col :let={invoice} label={gettext("Type")}><%= invoice_type(invoice.type) %></:col>
         <:col :let={invoice} label={gettext("Status")}>
           <.badge tone={invoice_status_tone(invoice.status)}><%= payment_status(invoice.status) %></.badge>
           <p><%= accounting_status(invoice.accounting_data_status) %></p>

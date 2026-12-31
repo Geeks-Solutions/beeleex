@@ -14,79 +14,79 @@ msgstr ""
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Accounting data unavailable"
-msgstr ""
+msgstr "Données comptables indisponibles"
 
 #: lib/beeleex_web/components/beelee_components.ex
 #, elixir-autogen, elixir-format
 msgid "Actions"
-msgstr ""
+msgstr "Actions"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Add a card"
-msgstr ""
+msgstr "Ajouter une carte"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Add payment method"
-msgstr ""
+msgstr "Ajouter un moyen de paiement"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #, elixir-autogen, elixir-format
 msgid "Address"
-msgstr ""
+msgstr "Adresse"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Aggregate rate: %{rate}"
-msgstr ""
+msgstr "Taux global : %{rate}"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Awaiting payment"
-msgstr ""
+msgstr "En attente de paiement"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Awaiting pricing"
-msgstr ""
+msgstr "En attente de tarification"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Bill to · Buyer"
-msgstr ""
+msgstr "Facturé à · Acheteur"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Billing period"
-msgstr ""
+msgstr "Période de facturation"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #: lib/beeleex_web/live/companies_live/show.ex
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Cancel"
-msgstr ""
+msgstr "Annuler"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Card"
-msgstr ""
+msgstr "Carte"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Card attached and is being verified with a 1 EUR authorization..."
-msgstr ""
+msgstr "Carte ajoutée. Vérification en cours par une autorisation de 1 EUR…"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #, elixir-autogen, elixir-format
 msgid "City"
-msgstr ""
+msgstr "Ville"
 
 #: lib/beeleex_web/components/beelee_components.ex
 #, elixir-autogen, elixir-format
 msgid "Close"
-msgstr ""
+msgstr "Fermer"
 
 #: lib/beeleex_web/live/companies_live/index.ex
 #, elixir-autogen, elixir-format
@@ -96,223 +96,223 @@ msgstr "Entreprises"
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Company"
-msgstr ""
+msgstr "Entreprise"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #, elixir-autogen, elixir-format
 msgid "Company Name"
-msgstr ""
+msgstr "Nom de l’entreprise"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Company deleted"
-msgstr ""
+msgstr "Entreprise supprimée"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Complete accounting"
-msgstr ""
+msgstr "Données comptables complètes"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #, elixir-autogen, elixir-format
 msgid "Country"
-msgstr ""
+msgstr "Pays"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Credited net"
-msgstr ""
+msgstr "Montant crédité HT"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Credited tax"
-msgstr ""
+msgstr "Taxe créditée"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Credited total"
-msgstr ""
+msgstr "Total crédité TTC"
 
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Cycle"
-msgstr ""
+msgstr "Cycle"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Deactivate"
-msgstr ""
+msgstr "Désactiver"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Deactivate this payment method?"
-msgstr ""
+msgstr "Désactiver ce moyen de paiement ?"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Default"
-msgstr ""
+msgstr "Par défaut"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Delete"
-msgstr ""
+msgstr "Supprimer"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Delete company"
-msgstr ""
+msgstr "Supprimer l’entreprise"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Description"
-msgstr ""
+msgstr "Description"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Draft invoice"
-msgstr ""
+msgstr "Brouillon de facture"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Draft — not issued"
-msgstr ""
+msgstr "Brouillon — non émis"
 
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Due date"
-msgstr ""
+msgstr "Date d’échéance"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Edit"
-msgstr ""
+msgstr "Modifier"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Edit company"
-msgstr ""
+msgstr "Modifier l’entreprise"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #: lib/beeleex_web/live/companies_live/index.ex
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Email"
-msgstr ""
+msgstr "Adresse e-mail"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Exchange rate (reporting units per invoice unit)"
-msgstr ""
+msgstr "Taux de change (unités de devise comptable par unité de devise de facturation)"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Expires"
-msgstr ""
+msgstr "Expiration"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "From · Seller"
-msgstr ""
+msgstr "Émis par · Vendeur"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Gross"
-msgstr ""
+msgstr "TTC"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Historical party snapshot not recorded."
-msgstr ""
+msgstr "Les coordonnées historiques de cette partie n’ont pas été enregistrées."
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Incomplete historical accounting"
-msgstr ""
+msgstr "Données comptables historiques incomplètes"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Internal ID"
-msgstr ""
+msgstr "Identifiant interne"
 
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Internal ID: %{id}"
-msgstr ""
+msgstr "Identifiant interne : %{id}"
 
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Invoice"
-msgstr ""
+msgstr "Facture"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Invoice %{reference}"
-msgstr ""
+msgstr "Facture %{reference}"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Invoice currency / decimal places"
-msgstr ""
+msgstr "Devise de facturation / nombre de décimales"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Invoice number %{number}"
-msgstr ""
+msgstr "Facture n° %{number}"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Invoice totals"
-msgstr ""
+msgstr "Totaux de la facture"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Invoice — reference unavailable"
-msgstr ""
+msgstr "Facture — référence indisponible"
 
 #: lib/beeleex_web/live/companies_live/index.ex
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Invoices"
-msgstr ""
+msgstr "Factures"
 
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Issued at (UTC)"
-msgstr ""
+msgstr "Émission (UTC)"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Items and services"
-msgstr ""
+msgstr "Articles et services"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Linked projects"
-msgstr ""
+msgstr "Projets associés"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Loading…"
-msgstr ""
+msgstr "Chargement…"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Make default"
-msgstr ""
+msgstr "Définir par défaut"
 
 #: lib/beeleex_web/live/companies_live/index.ex
 #, elixir-autogen, elixir-format
 msgid "Name"
-msgstr ""
+msgstr "Nom"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Net"
-msgstr ""
+msgstr "HT"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
@@ -328,89 +328,89 @@ msgstr "Nouvelle entreprise"
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Next"
-msgstr ""
+msgstr "Suivant"
 
 #: lib/beeleex_web/live/companies_live/index.ex
 #, elixir-autogen, elixir-format
 msgid "No companies yet"
-msgstr ""
+msgstr "Aucune entreprise pour le moment"
 
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "No invoices yet"
-msgstr ""
+msgstr "Aucune facture pour le moment"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "No line items recorded"
-msgstr ""
+msgstr "Aucune ligne de facture enregistrée"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "No payment methods yet"
-msgstr ""
+msgstr "Aucun moyen de paiement pour le moment"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "No projects linked"
-msgstr ""
+msgstr "Aucun projet associé"
 
 #: lib/beeleex_web/components/beelee_components.ex
 #, elixir-autogen, elixir-format
 msgid "No records found"
-msgstr ""
+msgstr "Aucun résultat"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Not recorded"
-msgstr ""
+msgstr "Non renseigné"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Official number"
-msgstr ""
+msgstr "Numéro officiel"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Original net"
-msgstr ""
+msgstr "Montant initial HT"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Original reporting net"
-msgstr ""
+msgstr "Montant initial HT en devise comptable"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Original reporting tax"
-msgstr ""
+msgstr "Taxe initiale en devise comptable"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Original reporting total"
-msgstr ""
+msgstr "Total initial TTC en devise comptable"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Original tax"
-msgstr ""
+msgstr "Taxe initiale"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Original total"
-msgstr ""
+msgstr "Total initial TTC"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Outstanding balance"
-msgstr ""
+msgstr "Reste à payer"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Package"
-msgstr ""
+msgstr "Forfait"
 
 #: lib/beeleex_web/components/beelee_components.ex
 #: lib/beeleex_web/live/invoices_live/list_component.ex
@@ -421,266 +421,266 @@ msgstr "Page %{page} sur %{count}"
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Paid"
-msgstr ""
+msgstr "Payée"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Payment correction"
-msgstr ""
+msgstr "Correction du paiement"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Payment failed"
-msgstr ""
+msgstr "Échec du paiement"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Payment method added successfully"
-msgstr ""
+msgstr "Moyen de paiement ajouté"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Payment methods"
-msgstr ""
+msgstr "Moyens de paiement"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Payment processing"
-msgstr ""
+msgstr "Paiement en cours"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Payment queued"
-msgstr ""
+msgstr "Paiement en file d’attente"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Phone"
-msgstr ""
+msgstr "Téléphone"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #, elixir-autogen, elixir-format
 msgid "Postal code"
-msgstr ""
+msgstr "Code postal"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Preparing card form"
-msgstr ""
+msgstr "Préparation du formulaire de carte"
 
 #: lib/beeleex_web/components/beelee_components.ex
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Previous"
-msgstr ""
+msgstr "Précédent"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Project linked"
-msgstr ""
+msgstr "Projet associé"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Project unlinked"
-msgstr ""
+msgstr "Projet dissocié"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Quantity"
-msgstr ""
+msgstr "Quantité"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Record created at"
-msgstr ""
+msgstr "Date de création"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #: lib/beeleex_web/live/companies_live/show.ex
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Registration number"
-msgstr ""
+msgstr "Numéro d’immatriculation"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Reporting currency / decimal places"
-msgstr ""
+msgstr "Devise comptable / nombre de décimales"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Retry"
-msgstr ""
+msgstr "Réessayer"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Retrying payment"
-msgstr ""
+msgstr "Nouvelle tentative de paiement"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #, elixir-autogen, elixir-format
 msgid "Save"
-msgstr ""
+msgstr "Enregistrer"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Save card"
-msgstr ""
+msgstr "Enregistrer la carte"
 
 #: lib/beeleex_web/live/companies_live/index.ex
 #, elixir-autogen, elixir-format
 msgid "Search"
-msgstr ""
+msgstr "Rechercher"
 
 #: lib/beeleex_web/live/companies_live/index.ex
 #, elixir-autogen, elixir-format
 msgid "Search by name"
-msgstr ""
+msgstr "Rechercher par nom"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Seller / reporting currency"
-msgstr ""
+msgstr "Vendeur / devise comptable"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Settled at"
-msgstr ""
+msgstr "Date de règlement"
 
 #: lib/beeleex_web/live/companies_live/index.ex
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Solvency"
-msgstr ""
+msgstr "Solvabilité"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Some historical accounting details may be missing. Missing amounts are shown as a dash."
-msgstr ""
+msgstr "Certaines données comptables historiques peuvent manquer. Les montants manquants sont indiqués par un tiret."
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Source ID"
-msgstr ""
+msgstr "Identifiant source"
 
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Status"
-msgstr ""
+msgstr "Statut"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #, elixir-autogen, elixir-format
 msgid "Street name"
-msgstr ""
+msgstr "Nom de la voie"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #, elixir-autogen, elixir-format
 msgid "Street number"
-msgstr ""
+msgstr "Numéro de voie"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Tax"
-msgstr ""
+msgstr "Taxe"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Tax point date"
-msgstr ""
+msgstr "Date d’exigibilité de la taxe"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "The card could not be verified. Please make sure this card has enough funds and try again."
-msgstr ""
+msgstr "Impossible de vérifier la carte. Vérifiez que les fonds disponibles sont suffisants, puis réessayez."
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "This action cannot be undone. Continue?"
-msgstr ""
+msgstr "Cette action est irréversible. Continuer ?"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "This invoice has not been issued. Totals are unavailable until pricing."
-msgstr ""
+msgstr "Cette facture n’a pas été émise. Les totaux seront disponibles une fois les tarifs calculés."
 
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Type / cycle"
-msgstr ""
+msgstr "Type / cycle"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Unit price (net)"
-msgstr ""
+msgstr "Prix unitaire HT"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Unlink"
-msgstr ""
+msgstr "Dissocier"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Unlink this project?"
-msgstr ""
+msgstr "Dissocier ce projet ?"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Unnumbered invoice"
-msgstr ""
+msgstr "Facture sans numéro"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Usage"
-msgstr ""
+msgstr "Utilisation"
 
 #: lib/beeleex_web/live/companies_live/index.ex
 #, elixir-autogen, elixir-format
 msgid "VAT"
-msgstr ""
+msgstr "TVA"
 
 #: lib/beeleex_web/live/companies_live/form_component.ex
 #: lib/beeleex_web/live/companies_live/show.ex
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "VAT number"
-msgstr ""
+msgstr "Numéro de TVA"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Validating card..."
-msgstr ""
+msgstr "Validation de la carte…"
 
 #: lib/beeleex_web/live/companies_live/index.ex
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "View"
-msgstr ""
+msgstr "Voir"
 
 #: lib/beeleex_web/components/beelee_components.ex
 #, elixir-autogen, elixir-format
 msgid "currency unknown"
-msgstr ""
+msgstr "devise inconnue"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "← Back"
-msgstr ""
+msgstr "← Retour"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "← Back to companies"
-msgstr ""
+msgstr "← Retour aux entreprises"
 
 #: lib/beeleex_web/live/invoices_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "← Back to company"
-msgstr ""
+msgstr "← Retour à l’entreprise"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
@@ -690,22 +690,22 @@ msgstr "Actif"
 #: lib/beeleex_web/components/beelee_components.ex
 #, elixir-autogen, elixir-format
 msgid "At risk"
-msgstr ""
+msgstr "À risque"
 
 #: lib/beeleex_web/components/layouts.ex
 #, elixir-autogen, elixir-format
 msgid "Beelee Billing"
-msgstr ""
+msgstr "Facturation Beelee"
 
 #: lib/beeleex_web/components/beelee_components.ex
 #, elixir-autogen, elixir-format
 msgid "Blocked"
-msgstr ""
+msgstr "Bloquée"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Failed"
-msgstr ""
+msgstr "Échec"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
@@ -715,23 +715,23 @@ msgstr "Inactif"
 #: lib/beeleex_web/components/beelee_components.ex
 #, elixir-autogen, elixir-format
 msgid "Insolvent"
-msgstr ""
+msgstr "Insolvable"
 
 #: lib/beeleex_web/components/beelee_components.ex
 #: lib/beeleex_web/live/invoices_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Pagination"
-msgstr ""
+msgstr "Pagination"
 
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Pending"
-msgstr ""
+msgstr "En attente"
 
 #: lib/beeleex_web/components/beelee_components.ex
 #, elixir-autogen, elixir-format
 msgid "Solvent"
-msgstr ""
+msgstr "Solvable"
 
 #: lib/beeleex_web/components/beelee_components.ex
 #: lib/beeleex_web/live/invoices_live/components.ex
@@ -743,12 +743,12 @@ msgstr "Statut inconnu"
 #: lib/beeleex_web/live/invoices_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Unpaid"
-msgstr ""
+msgstr "Impayée"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
 msgid "card"
-msgstr ""
+msgstr "carte"
 
 #: lib/beeleex_web/live/payment_methods_live/list_component.ex
 #, elixir-autogen, elixir-format
@@ -789,3 +789,13 @@ msgstr "Vous pouvez maintenant enregistrer votre carte."
 #, elixir-autogen, elixir-format
 msgid "The card form is not ready. Please try again."
 msgstr "Le formulaire de carte n’est pas prêt. Veuillez réessayer."
+
+#: lib/beeleex_web/live/invoices_live/components.ex
+#, elixir-autogen, elixir-format
+msgid "onetime"
+msgstr "ponctuelle"
+
+#: lib/beeleex_web/live/invoices_live/components.ex
+#, elixir-autogen, elixir-format
+msgid "subscription"
+msgstr "abonnement"

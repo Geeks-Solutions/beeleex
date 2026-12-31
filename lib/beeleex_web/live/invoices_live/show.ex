@@ -76,7 +76,7 @@ defmodule BeeleexWeb.InvoicesLive.Show do
             <%= known(@invoice.beginning) %> → <%= known(@invoice.end) %>
           </.fact>
           <.fact label={gettext("Type / cycle")}>
-            <%= known(@invoice.type) %>
+            <%= invoice_type(@invoice.type) %>
             <%= if @invoice.cycle, do: " / #{@invoice.cycle}" %>
           </.fact>
           <.fact label={gettext("Invoice currency / decimal places")}>
