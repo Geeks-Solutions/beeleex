@@ -20,6 +20,8 @@ defmodule BeeleexWeb.BeeleeComponents do
 
   import BeeleexWeb.ErrorHelpers, only: [translate_error: 1]
 
+  alias BeeleexWeb.Formatting
+
   @doc """
   A generic data table.
 
@@ -240,7 +242,8 @@ defmodule BeeleexWeb.BeeleeComponents do
 
   @doc """
   Format exact minor units (an integer or base-10 integer string) at the stored
-  scale, e.g. `1050` / `2` -> `"10.50"`. No floating-point conversion or rounding.
+  scale, e.g. `1050` / `2` -> `"10.50"` in English. No floating-point conversion
+  or rounding.
   Unknown amounts/scales and invalid values render as `—`. Omitting the scale
   retains the two-place convenience default; an explicitly null scale is unknown.
   """
@@ -260,20 +263,30 @@ defmodule BeeleexWeb.BeeleeComponents do
     sign = if amount < 0, do: "-", else: ""
     digits = amount |> abs() |> Integer.to_string() |> String.pad_leading(decimal_places + 1, "0")
 
-    if decimal_places == 0 do
-      sign <> digits
-    else
-      {whole, fraction} = String.split_at(digits, -decimal_places)
-      sign <> whole <> "." <> fraction
-    end
+    Formatting.decimal(sign <> decimal_digits(digits, decimal_places))
   end
 
   def format_amount(_amount, _decimal_places), do: "—"
 
+  defp decimal_digits(digits, 0), do: digits
+
+  defp decimal_digits(digits, scale) do
+    {whole, fraction} = String.split_at(digits, -scale)
+    whole <> "." <> fraction
+  end
+
   @doc "Format money with an explicit currency label; never assume a currency."
   def format_money(amount, decimal_places, currency) do
     label = if currency in [nil, ""], do: gettext("currency unknown"), else: currency
-    format_amount(amount, decimal_places) <> " " <> label
+    format_amount(amount, decimal_places) <> Formatting.currency_space() <> label
+  end
+
+  @doc "Formats a tax percentage stored in hundredths of a percentage point."
+  def format_percent(rate) do
+    case format_amount(rate, 2) do
+      "—" -> "—"
+      amount -> amount <> Formatting.percent_space() <> "%"
+    end
   end
 
   @doc """

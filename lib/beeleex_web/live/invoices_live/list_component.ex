@@ -15,6 +15,8 @@ defmodule BeeleexWeb.InvoicesLive.ListComponent do
   """
   use BeeleexWeb, :live_component
   import BeeleexWeb.ErrorHelpers, only: [billing_error: 2]
+
+  alias BeeleexWeb.Formatting
   import BeeleexWeb.InvoicesLive.Components
 
   @page_size 10
@@ -87,8 +89,8 @@ defmodule BeeleexWeb.InvoicesLive.ListComponent do
           <p><%= accounting_status(invoice.accounting_data_status) %></p>
         </:col>
         <:col :let={invoice} label={gettext("Cycle")}><%= invoice.cycle %></:col>
-        <:col :let={invoice} label={gettext("Issued at (UTC)")}><%= known(invoice.issued_at) %></:col>
-        <:col :let={invoice} label={gettext("Due date")}><%= known(invoice.due_date) %></:col>
+        <:col :let={invoice} label={gettext("Issued at (UTC)")}><%= known(Formatting.date(invoice.issued_at)) %></:col>
+        <:col :let={invoice} label={gettext("Due date")}><%= known(Formatting.date(invoice.due_date)) %></:col>
         <:col :let={invoice} label={gettext("Original total")}>
           <%= money(invoice.amount_with_tax, invoice) %>
         </:col>
