@@ -41,3 +41,5 @@ jobs:
       run: mix test
     - name: Run Code quality checks
       run: mix q
+    - name: Check Gettext templates
+      run: mix gettext.extract --check-up-to-date

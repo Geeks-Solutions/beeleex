@@ -9,3 +9,13 @@
 msgid ""
 msgstr ""
 "Language: en\n"
+
+#: lib/beeleex_web/live/companies_live/form_component.ex
+#, elixir-autogen, elixir-format
+msgid "can't be blank"
+msgstr ""
+
+#: lib/beeleex_web/live/companies_live/form_component.ex
+#, elixir-autogen, elixir-format
+msgid "has invalid format"
+msgstr ""

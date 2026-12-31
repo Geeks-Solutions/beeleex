@@ -10,6 +10,7 @@ defmodule Beeleex.MixProject do
       start_permanent: Mix.env() == :prod,
       package: package(),
       aliases: aliases(),
+      gettext: [write_reference_line_numbers: false],
       deps: deps()
     ]
   end
@@ -52,7 +53,7 @@ defmodule Beeleex.MixProject do
       {:esbuild, "~> 0.8", runtime: false},
       {:telemetry_metrics, "~> 0.6 or ~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
-      {:gettext, ">= 0.18.0"},
+      {:gettext, ">= 0.26.0"},
       {:jason, "~> 1.4"},
       {:plug_cowboy, "~> 2.5"},
       {:ex_geeks,

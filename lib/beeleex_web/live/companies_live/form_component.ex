@@ -106,8 +106,12 @@ defmodule BeeleexWeb.CompaniesLive.FormComponent do
   defp changeset(company, params) do
     {defaults(company), @fields}
     |> Ecto.Changeset.cast(params, Map.keys(@fields))
-    |> Ecto.Changeset.validate_required(@required)
-    |> Ecto.Changeset.validate_format(:email, ~r/@/)
+    |> Ecto.Changeset.validate_required(@required,
+      message: dgettext_noop("errors", "can't be blank")
+    )
+    |> Ecto.Changeset.validate_format(:email, ~r/@/,
+      message: dgettext_noop("errors", "has invalid format")
+    )
   end
 
   defp defaults(%Beeleex.Company{} = company) do
