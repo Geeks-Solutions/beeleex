@@ -16,9 +16,8 @@ defmodule BeeleexWeb.BeeleeComponents do
   use Phoenix.Component
 
   alias Phoenix.LiveView.JS
-  use Gettext, backend: BeeleexWeb.Gettext
-
   import BeeleexWeb.ErrorHelpers, only: [translate_error: 1]
+  import BeeleexWeb.Translations
 
   alias BeeleexWeb.Formatting
 

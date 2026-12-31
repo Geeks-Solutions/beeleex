@@ -114,7 +114,7 @@ defmodule BeeleexWeb do
       # Shortcut for generating JS commands
       alias Phoenix.LiveView.JS
 
-      use Gettext, backend: BeeleexWeb.Gettext
+      import BeeleexWeb.Translations
       alias BeeleexWeb.Router.Helpers, as: Routes
     end
   end

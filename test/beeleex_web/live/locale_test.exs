@@ -6,6 +6,12 @@ defmodule BeeleexWeb.LocaleTest do
 
   alias BeeleexWeb.Gettext, as: Backend
   alias BeeleexWeb.Locale
+  alias BeeleexWeb.Translations
+
+  defmodule BillingOverrides do
+    @moduledoc false
+    use Gettext.Backend, otp_app: :beeleex, priv: "test/fixtures/billing_gettext"
+  end
 
   setup :set_mox_global
   setup :verify_on_exit!
@@ -49,6 +55,49 @@ defmodule BeeleexWeb.LocaleTest do
     assert html_response(response, 200) =~ "Entreprises"
     assert {:ok, _, html} = live(response)
     assert html =~ "Entreprises"
+  end
+
+  test "host catalogs override individual messages and advertise additional locales", %{
+    conn: conn
+  } do
+    put_config(:gettext_overrides, BillingOverrides)
+    stub(Beeleex.ApiMock, :get_companies, fn _, _ -> {:ok, %{companies: [], total: 0}} end)
+
+    french = init_test_session(conn, %{"locale" => "fr-CA"})
+    assert {:ok, _, html} = live(french, "/companies")
+    assert html =~ ~s(<html lang="fr-CA">)
+    assert html =~ "Comptes professionnels"
+    assert html =~ "Nouvelle entreprise"
+
+    assert {:ok, form_view, _} = live(french, "/companies/new")
+
+    html =
+      form_view
+      |> form("form", company: %{name: "", email: "wrong"})
+      |> render_submit()
+
+    assert html =~ "doit être renseigné"
+    assert html =~ "n’a pas le bon format"
+
+    spanish = init_test_session(conn, %{"locale" => "es"})
+    assert {:ok, _, html} = live(spanish, "/companies")
+    assert html =~ ~s(<html lang="es">)
+    assert html =~ "Empresas"
+    assert html =~ "New company"
+  end
+
+  test "overlays preserve interpolation and Gettext plural rules" do
+    put_config(:gettext_overrides, BillingOverrides)
+    Gettext.put_locale(Backend, "fr_CA")
+
+    assert Translations.translate("default", "Page %{page} of %{count}", page: 2, count: 3) ==
+             "2 / 3"
+
+    assert Translations.plural("errors", "%{count} retry left", "%{count} retries left", 0, []) ==
+             "Il reste 0 tentative"
+
+    assert Translations.plural("errors", "%{count} retry left", "%{count} retries left", 2, []) ==
+             "Il reste 2 tentatives"
   end
 
   test "resolves host preferences in order without overwriting the host backend" do

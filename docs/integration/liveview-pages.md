@@ -112,6 +112,49 @@ The pages run through the macro-provided `:beeleex_browser` pipeline
    See [theming.md](theming.md) for the supported tokens and stylesheet
    precedence.
 
+## Override billing translations
+
+Use a dedicated backend in the host app for billing terminology or locales
+that Beeleex does not ship:
+
+```elixir
+defmodule MyAppWeb.BillingGettext do
+  use Gettext.Backend, otp_app: :my_app, priv: "priv/beeleex_gettext"
+end
+```
+
+```elixir
+# config/config.exs
+config :beeleex, :gettext_overrides, MyAppWeb.BillingGettext
+```
+
+For example, `priv/beeleex_gettext/fr/LC_MESSAGES/default.po` can contain
+just one override:
+
+```po
+msgid ""
+msgstr ""
+"Language: fr\n"
+
+msgid "Companies"
+msgstr "Comptes professionnels"
+```
+
+Catalogs compile into the host backend. At runtime the host still selects a
+locale, and Beeleex checks that backend first, then its bundled catalogs.
+Each backend tries the exact tag and then the base language, such as `fr-CA`
+then `fr`. Missing or blank entries fall through, ultimately to the English
+source message. Use `default.po` for interface text and `errors.po` for error
+messages.
+
+Use the templates in `deps/beeleex/priv/gettext` to find message IDs, domains
+and interpolation keys. Copy them into `priv/beeleex_gettext/` and run
+`mix gettext.merge priv/beeleex_gettext --locale fr --no-fuzzy` to seed or
+refresh the French catalog, or maintain just the entries you need. Preserve
+`%{...}` bindings and review changed entries when updating Beeleex. Add a
+catalog under another locale directory (for example `es/LC_MESSAGES`) to make
+that locale available to the same host locale resolver.
+
 ## API surface used
 
 All added to `Beeleex.Api` (see [api-reference.md](../api-reference.md)) and

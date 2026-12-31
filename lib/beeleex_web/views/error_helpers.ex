@@ -3,9 +3,8 @@ defmodule BeeleexWeb.ErrorHelpers do
   Presentation messages for form validation and billing API failures.
   """
 
-  use Gettext, backend: BeeleexWeb.Gettext
-
-  alias BeeleexWeb.Gettext, as: Backend
+  import BeeleexWeb.Translations
+  alias BeeleexWeb.Translations
 
   @billing_errors %{
     list_companies: dgettext_noop("errors", "Could not load companies."),
@@ -27,8 +26,8 @@ defmodule BeeleexWeb.ErrorHelpers do
   """
   def translate_error({msg, opts}) do
     case opts[:count] do
-      count when is_integer(count) -> Gettext.dngettext(Backend, "errors", msg, msg, count, opts)
-      _ -> Gettext.dgettext(Backend, "errors", msg, opts)
+      count when is_integer(count) -> Translations.plural("errors", msg, msg, count, opts)
+      _ -> Translations.translate("errors", msg, opts)
     end
   end
 
@@ -39,6 +38,6 @@ defmodule BeeleexWeb.ErrorHelpers do
   def billing_error(:list_invoices, "no_match"), do: dgettext("errors", "No invoices found.")
 
   def billing_error(operation, _reason) do
-    Gettext.dgettext(Backend, "errors", Map.fetch!(@billing_errors, operation))
+    Translations.translate("errors", Map.fetch!(@billing_errors, operation))
   end
 end

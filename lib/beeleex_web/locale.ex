@@ -6,6 +6,7 @@ defmodule BeeleexWeb.Locale do
   import Phoenix.Component, only: [assign: 3]
 
   alias BeeleexWeb.Gettext, as: Backend
+  alias BeeleexWeb.Translations
 
   @doc "Captures a locale explicitly set by the host for the current process."
   def process_locale do
@@ -26,7 +27,7 @@ defmodule BeeleexWeb.Locale do
           session["beeleex_request_gettext_locale"],
           Application.get_env(:beeleex, :default_locale)
         ],
-        Gettext.known_locales(Backend)
+        Translations.known_locales()
       )
 
     Gettext.put_locale(Backend, locale)
@@ -44,21 +45,27 @@ defmodule BeeleexWeb.Locale do
   end
 
   defp resolve(candidates, locales) do
-    Enum.find_value(candidates, "en", &match_locale(&1, locales))
+    Enum.find_value(candidates, "en", fn candidate ->
+      candidate |> matching_locales(locales) |> List.first()
+    end)
   end
 
-  defp match_locale(candidate, locales)
-       when is_binary(candidate) and byte_size(candidate) <= 64 do
+  @doc "Returns matching catalog locales in exact-tag, then base-language order."
+  def matching_locales(candidate, locales)
+      when is_binary(candidate) and byte_size(candidate) <= 64 do
     if candidate =~ ~r/\A[a-zA-Z]{2,8}(?:[-_][a-zA-Z0-9]{1,8})*\z/ do
       candidate = normalize(candidate)
       [language | _] = String.split(candidate, "-", parts: 2)
 
-      Enum.find(locales, &(normalize(&1) == candidate)) ||
-        Enum.find(locales, &(normalize(&1) == language))
+      [candidate, language]
+      |> Enum.uniq()
+      |> Enum.flat_map(fn tag -> Enum.filter(locales, &(normalize(&1) == tag)) end)
+    else
+      []
     end
   end
 
-  defp match_locale(_candidate, _locales), do: nil
+  def matching_locales(_candidate, _locales), do: []
 
   defp normalize(locale), do: locale |> String.replace("_", "-") |> String.downcase()
 end
