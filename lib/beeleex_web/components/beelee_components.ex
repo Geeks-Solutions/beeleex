@@ -95,7 +95,7 @@ defmodule BeeleexWeb.BeeleeComponents do
     assigns = assign(assigns, :page_count, page_count)
 
     ~H"""
-    <nav :if={@page_count > 1} class="bx-pagination" aria-label="Pagination">
+    <nav :if={@page_count > 1} class="bx-pagination" aria-label={gettext("Pagination")}>
       <.link :if={@page > 1} patch={@path.(@page - 1)} class="bx-btn bx-btn--ghost">
         <%= gettext("Previous") %>
       </.link>
@@ -157,13 +157,14 @@ defmodule BeeleexWeb.BeeleeComponents do
   attr :id, :string, required: true
   attr :show, :boolean, default: false
   attr :on_cancel, JS, default: %JS{}
+  attr :label, :string, default: nil
   slot :inner_block, required: true
 
   def modal(assigns) do
     ~H"""
     <div id={@id} class="bx-modal" hidden={!@show} phx-mounted={@show && show_modal(@id)}>
       <div class="bx-modal__overlay" aria-hidden="true" phx-click={hide_modal(@on_cancel, @id)}></div>
-      <div class="bx-modal__content" role="dialog" aria-modal="true">
+      <div class="bx-modal__content" role="dialog" aria-modal="true" aria-label={@label}>
         <button
           type="button"
           class="bx-modal__close"
@@ -294,6 +295,13 @@ defmodule BeeleexWeb.BeeleeComponents do
       do: :danger
 
   def invoice_status_tone(_status), do: :neutral
+
+  @doc "Displays the translated label for a company solvency status."
+  def solvency_label("solvent"), do: gettext("Solvent")
+  def solvency_label("at_risk"), do: gettext("At risk")
+  def solvency_label("insolvent"), do: gettext("Insolvent")
+  def solvency_label("blocked"), do: gettext("Blocked")
+  def solvency_label(_), do: gettext("Unknown status")
 
   @doc "Shows a modal by id."
   def show_modal(js \\ %JS{}, id) when is_binary(id) do

@@ -21,11 +21,13 @@ defmodule BeeleexWeb.LocaleTest do
     french_html = get(french, "/companies")
 
     assert html_response(french_html, 200) =~ "Entreprises"
+    assert html_response(french_html, 200) =~ ~s(<html lang="fr">)
     assert {:ok, french_view, html} = live(french_html)
     assert html =~ "Entreprises"
 
     assert {:ok, _english_view, html} = live(english, "/companies")
     assert html =~ "Companies"
+    assert html =~ ~s(<html lang="en">)
     refute html =~ "Entreprises"
     assert render(french_view) =~ "Entreprises"
     assert {:ok, _, html} = live(french_html)

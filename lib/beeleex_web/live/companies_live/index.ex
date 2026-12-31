@@ -103,7 +103,7 @@ defmodule BeeleexWeb.CompaniesLive.Index do
         <:col :let={company} label={gettext("Email")}><%= company.email %></:col>
         <:col :let={company} label={gettext("VAT")}><%= company.vat_number %></:col>
         <:col :let={company} label={gettext("Solvency")}>
-          <.badge tone={solvency_tone(company.solvency_status)}><%= company.solvency_status %></.badge>
+          <.badge tone={solvency_tone(company.solvency_status)}><%= solvency_label(company.solvency_status) %></.badge>
         </:col>
         <:col :let={company} label={gettext("Invoices")}><%= company.invoices_count %></:col>
         <:action :let={company}>

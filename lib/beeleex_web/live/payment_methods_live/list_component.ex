@@ -365,15 +365,14 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
         </:col>
         <:col :let={pm} label={gettext("Expires")}><%= card_expiry(pm) %></:col>
         <:col :let={pm} label={gettext("Status")}>
-          <% status = payment_method_status(pm[:status]) %>
-          <.badge tone={pm_tone(status)}><%= status %></.badge>
+          <.badge tone={pm_tone(pm[:status])}><%= payment_method_label(pm[:status]) %></.badge>
         </:col>
         <:col :let={pm} label={gettext("Default")}>
           <.badge :if={pm[:default_payment_method]} tone={:success}><%= gettext("Default") %></.badge>
         </:col>
          <:action :let={pm}>
            <button
-             :if={!pm[:default_payment_method] && payment_method_status(pm[:status]) == "active"}
+             :if={!pm[:default_payment_method] && pm[:status] == "active"}
              type="button"
              phx-click="make_default"
              phx-value-id={pm[:id]}
@@ -384,9 +383,8 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
           </button>
         </:action>
         <:action :let={pm}>
-          <% status = payment_method_status(pm[:status]) %>
           <button
-           :if={status == "active"}
+           :if={pm[:status] == "active"}
             type="button"
             phx-click="deactivate"
             phx-value-id={pm[:id]}
@@ -397,7 +395,7 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
              <%= gettext("Deactivate") %>
            </button>
            <button
-             :if={status == "inactive"}
+             :if={pm[:status] == "inactive"}
              type="button"
              phx-click="reactivate"
              phx-value-id={pm[:id]}
@@ -422,7 +420,7 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
 
       <div :if={@adding} class="bx-modal">
         <div class="bx-modal__overlay" aria-hidden="true" phx-click="cancel_add" phx-target={@myself}></div>
-        <div class="bx-modal__content" role="dialog" aria-modal="true">
+        <div class="bx-modal__content" role="dialog" aria-modal="true" aria-label={gettext("Add a card")}>
           <h3 class="bx-subtitle"><%= gettext("Add a card") %></h3>
           <%!-- Stripe.js mounts its card element into this container --%>
           <div
@@ -467,15 +465,23 @@ defmodule BeeleexWeb.PaymentMethodsLive.ListComponent do
 
   # --- card display helpers -------------------------------------------------
 
-  defp payment_method_status("inactive"), do: "inactive"
-  defp payment_method_status(status), do: status
+  defp payment_method_label("active"), do: gettext("Active")
+  defp payment_method_label("inactive"), do: gettext("Inactive")
+  defp payment_method_label(_), do: gettext("Unknown status")
 
   defp pm_tone("active"), do: :success
   defp pm_tone("inactive"), do: :danger
   defp pm_tone(_), do: :neutral
 
   defp card(pm), do: pm[:stripe_card] || %{}
-  defp card_brand(pm), do: card(pm)[:brand] || pm[:type] || "card"
+
+  defp card_brand(pm) do
+    case card(pm)[:brand] || pm[:type] do
+      type when type in [nil, "", "card"] -> gettext("card")
+      brand -> brand
+    end
+  end
+
   defp card_last4(pm), do: card(pm)[:last4] || "????"
 
   defp card_expiry(pm) do

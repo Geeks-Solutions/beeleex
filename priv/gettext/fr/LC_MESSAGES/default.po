@@ -681,3 +681,71 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "← Back to company"
 msgstr ""
+
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Active"
+msgstr "Actif"
+
+#: lib/beeleex_web/components/beelee_components.ex
+#, elixir-autogen, elixir-format
+msgid "At risk"
+msgstr ""
+
+#: lib/beeleex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Beelee Billing"
+msgstr ""
+
+#: lib/beeleex_web/components/beelee_components.ex
+#, elixir-autogen, elixir-format
+msgid "Blocked"
+msgstr ""
+
+#: lib/beeleex_web/live/invoices_live/components.ex
+#, elixir-autogen, elixir-format
+msgid "Failed"
+msgstr ""
+
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Inactive"
+msgstr "Inactif"
+
+#: lib/beeleex_web/components/beelee_components.ex
+#, elixir-autogen, elixir-format
+msgid "Insolvent"
+msgstr ""
+
+#: lib/beeleex_web/components/beelee_components.ex
+#: lib/beeleex_web/live/invoices_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Pagination"
+msgstr ""
+
+#: lib/beeleex_web/live/invoices_live/components.ex
+#, elixir-autogen, elixir-format
+msgid "Pending"
+msgstr ""
+
+#: lib/beeleex_web/components/beelee_components.ex
+#, elixir-autogen, elixir-format
+msgid "Solvent"
+msgstr ""
+
+#: lib/beeleex_web/components/beelee_components.ex
+#: lib/beeleex_web/live/invoices_live/components.ex
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Unknown status"
+msgstr "Statut inconnu"
+
+#: lib/beeleex_web/live/invoices_live/components.ex
+#, elixir-autogen, elixir-format
+msgid "Unpaid"
+msgstr ""
+
+#: lib/beeleex_web/live/payment_methods_live/list_component.ex
+#, elixir-autogen, elixir-format
+msgid "card"
+msgstr ""

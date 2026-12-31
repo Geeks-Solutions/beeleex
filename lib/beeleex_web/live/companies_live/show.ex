@@ -203,7 +203,7 @@ defmodule BeeleexWeb.CompaniesLive.Show do
           <dt><%= gettext("Registration number") %></dt>
           <dd><%= @company.registration_number %></dd>
           <dt><%= gettext("Solvency") %></dt>
-          <dd><%= @company.solvency_status %></dd>
+          <dd><%= solvency_label(@company.solvency_status) %></dd>
         </dl>
       </section>
 
@@ -251,7 +251,7 @@ defmodule BeeleexWeb.CompaniesLive.Show do
         />
       </section>
 
-      <.modal id="delete-modal">
+      <.modal id="delete-modal" label={gettext("Delete company")}>
         <h3 class="bx-subtitle"><%= gettext("Delete company") %></h3>
         <p><%= gettext("This action cannot be undone. Continue?") %></p>
         <div class="bx-modal__actions">

@@ -107,7 +107,7 @@ defmodule BeeleexWeb.InvoicesLive.ListComponent do
         </:action>
       </.table>
 
-      <nav :if={@page_count > 1} class="bx-pagination">
+      <nav :if={@page_count > 1} class="bx-pagination" aria-label={gettext("Pagination")}>
         <button
           :if={@page > 1}
           type="button"

@@ -25,7 +25,10 @@ defmodule BeeleexWeb.InvoicesLive.Components do
   def payment_status("payment_retrying"), do: gettext("Retrying payment")
   def payment_status("payment_queued"), do: gettext("Payment queued")
   def payment_status("paid"), do: gettext("Paid")
-  def payment_status(status), do: known(status)
+  def payment_status("pending"), do: gettext("Pending")
+  def payment_status("failed"), do: gettext("Failed")
+  def payment_status("unpaid"), do: gettext("Unpaid")
+  def payment_status(_), do: gettext("Unknown status")
 
   def known(value) when value in [nil, ""], do: gettext("Not recorded")
   def known(value), do: to_string(value)

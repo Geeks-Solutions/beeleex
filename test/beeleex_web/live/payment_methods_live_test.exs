@@ -53,6 +53,27 @@ defmodule BeeleexWeb.PaymentMethodsLiveTest do
     assert html =~ "12/2030"
   end
 
+  test "translates status labels without using them to decide available actions", %{conn: conn} do
+    methods = [
+      payment_method(),
+      payment_method(%{id: 6, status: "inactive"}),
+      payment_method(%{id: 7, status: "unrecognized"})
+    ]
+
+    stub(Beeleex.ApiMock, :get_payment_methods, fn _, _ ->
+      {:ok, %{payment_methods: methods, total: 3}}
+    end)
+
+    {:ok, view, _} = conn |> init_test_session(%{"locale" => "fr"}) |> live("/companies/1")
+
+    assert has_element?(view, "td > .bx-badge", "Actif")
+    assert has_element?(view, "td > .bx-badge", "Inactif")
+    assert has_element?(view, "td > .bx-badge", "Statut inconnu")
+    assert has_element?(view, "button[phx-click=deactivate][phx-value-id=5]")
+    assert has_element?(view, "button[phx-click=reactivate][phx-value-id=6]")
+    refute has_element?(view, "button[phx-value-id=7]")
+  end
+
   test "making a method default reloads the list", %{conn: conn} do
     Process.delete(:get_payment_methods_calls)
 
