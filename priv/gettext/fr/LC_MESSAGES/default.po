@@ -91,7 +91,7 @@ msgstr ""
 #: lib/beeleex_web/live/companies_live/index.ex
 #, elixir-autogen, elixir-format
 msgid "Companies"
-msgstr ""
+msgstr "Entreprises"
 
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
@@ -317,12 +317,12 @@ msgstr ""
 #: lib/beeleex_web/live/companies_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "New Billing"
-msgstr ""
+msgstr "Nouveau profil de facturation"
 
 #: lib/beeleex_web/live/companies_live/index.ex
 #, elixir-autogen, elixir-format
 msgid "New company"
-msgstr ""
+msgstr "Nouvelle entreprise"
 
 #: lib/beeleex_web/components/beelee_components.ex
 #: lib/beeleex_web/live/invoices_live/list_component.ex

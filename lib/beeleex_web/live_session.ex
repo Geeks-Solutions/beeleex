@@ -1,8 +1,7 @@
 defmodule BeeleexWeb.LiveSession do
   @moduledoc """
-  Helpers for reading the signed-in user's Beelee token out of the LiveView
-  session, so the back-office pages can authenticate Beelee API calls as that
-  user via the `bu-authorization` header.
+  Helpers for carrying host context into the billing LiveView session and
+  reading the signed-in user's Beelee token.
 
   The host application is responsible for putting the token into the Plug
   session before the user reaches the billing pages (e.g. in its auth pipeline
@@ -11,6 +10,17 @@ defmodule BeeleexWeb.LiveSession do
 
       config :beeleex, :bu_token_session_key, "my_session_key"
   """
+
+  alias BeeleexWeb.Locale
+
+  @doc "Builds the signed LiveView session additions for a billing request."
+  def session(conn, api_module) do
+    %{
+      "beeleex_api_module" => api_module,
+      "beeleex_request_session_locale" => Plug.Conn.get_session(conn, Locale.session_key()),
+      "beeleex_request_gettext_locale" => Locale.process_locale()
+    }
+  end
 
   @doc """
   Fetch the Beelee user token from a LiveView `session` map. Returns `nil` when

@@ -76,6 +76,20 @@ defmodule Beeleex.Routes do
   config :beeleex, :live_layout, {MyAppWeb.Layouts, :beeleex}
   ```
 
+  ### Host locale
+
+  The billing pages resolve their locale on each mount, after the host's
+  `on_mount` hooks. In order, Beeleex tries the configured resolver, the host
+  session's locale, an explicitly set global Gettext locale, the configured
+  default, then English. Regional variants can fall back to their base language.
+
+  Set `config :beeleex, :default_locale, "fr"` for a French fallback.
+  Configure `:locale_session_key` (defaults to `"locale"`) or set
+  `:locale_resolver` to `{Module, :function}`. The resolver receives
+  `(params, session, socket)` and returns a locale string or `nil`. A host
+  that only sets its own Gettext backend can return
+  `Gettext.get_locale(MyAppWeb.Gettext)` from this callback.
+
   ### Requirements for the host app
 
   * Your endpoint must serve the LiveView socket:
@@ -124,8 +138,8 @@ defmodule Beeleex.Routes do
 
           live_session unquote(live_session_name),
             root_layout: unquote(root_layout),
-            on_mount: unquote(on_mount),
-            session: %{"beeleex_api_module" => unquote(api_module)} do
+            on_mount: unquote(on_mount) ++ [BeeleexWeb.Locale],
+            session: {BeeleexWeb.LiveSession, :session, [unquote(api_module)]} do
             live("/companies", CompaniesLive.Index, :index)
             live("/companies/new", CompaniesLive.Show, :new)
             live("/companies/:id", CompaniesLive.Show, :show)
